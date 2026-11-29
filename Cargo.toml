@@ -18,7 +18,7 @@ name = "basic_layers"
 path = "examples/basic_layers.rs"
 
 [dependencies]
-mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd" }
+mlautograd = { path = "../mlautograd" }
 thiserror = "2"
 rand = "0.8"
 
