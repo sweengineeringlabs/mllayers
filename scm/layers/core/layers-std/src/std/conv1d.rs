@@ -37,7 +37,7 @@ impl Conv1d {
 }
 
 use mlautograd::{BackwardOp, MlError, MlResult, Tensor, TapeEntry, tape};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl Layer for Conv1d {
     fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {

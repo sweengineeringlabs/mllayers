@@ -10,7 +10,7 @@ impl Default for Relu {
 }
 
 use mlautograd::{MlResult, Tensor, TapeEntry, tape, ReLUBackward};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl Layer for Relu {
     fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {

@@ -1,6 +1,6 @@
-use mllayers_api::embedding::Embedding;
-use mllayers_api::Layer;
-use mllayers_std::TokenEmbedding;
+use mllayer_api::embedding::Embedding;
+use mllayer_api::Layer;
+use mllayer_std::TokenEmbedding;
 
 #[test]
 fn test_embedding_e2e() {

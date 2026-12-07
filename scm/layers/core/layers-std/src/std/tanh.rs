@@ -11,7 +11,7 @@ impl Default for Tanh {
 
 use mlautograd::{MlResult, Tensor, TapeEntry, tape};
 use mlautograd::gradient::tanh::TanhBackward;
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl Layer for Tanh {
     fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {

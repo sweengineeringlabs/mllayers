@@ -1,5 +1,5 @@
 [package]
-name = "mllayers-std"
+name = "mllayer-std"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -17,5 +17,5 @@ workspace = true
 
 [dependencies]
 mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
-mllayers-api = { path = "../../api" }
+mllayer-api = { path = "../../api" }
 rand = "0.8"

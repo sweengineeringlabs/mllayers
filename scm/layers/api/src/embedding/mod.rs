@@ -1,10 +1,10 @@
 //! Embedding theme contracts.
 //!
 //! ```compile_fail,E0603
-//! use mllayers_api::embedding::error::*;
+//! use mllayer_api::embedding::error::*;
 //! ```
 //! ```compile_fail,E0603
-//! use mllayers_api::embedding::traits::*;
+//! use mllayer_api::embedding::traits::*;
 //! ```
 
 mod error;

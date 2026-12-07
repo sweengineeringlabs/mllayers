@@ -26,7 +26,7 @@ impl Default for Gelu {
 }
 
 use mlautograd::{MlError, MlResult, Tensor, TapeEntry, tape};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 
 impl Layer for Gelu {

@@ -1,4 +1,4 @@
-use mllayers_api::LayerBuilder;
+use mllayer_api::LayerBuilder;
 
 fn _assert_builder<B: LayerBuilder>() {}
 
@@ -49,40 +49,40 @@ fn test_build_invalid_error() {}
 
 struct MockB;
 struct MockS;
-impl mllayers_api::LayerSvc for MockS {
+impl mllayer_api::LayerSvc for MockS {
     fn builder() -> impl LayerBuilder {
         MockB
     }
 }
 impl LayerBuilder for MockB {
-    type WithAttentionBlock<T: mllayers_api::attention::AttentionBlock> = Self;
-    type WithEmbedding<T: mllayers_api::embedding::Embedding> = Self;
-    type WithKvCacheStrategy<T: mllayers_api::state_cache::KvCacheStrategy> = Self;
-    type WithLayer<T: mllayers_api::Layer> = Self;
-    type WithMemoryStore<T: mllayers_api::memory::MemoryStore> = Self;
-    type WithValidator<T: mllayers_api::Validator> = Self;
-    fn with_attention_block<T: mllayers_api::attention::AttentionBlock>(self, _: T) -> Self {
+    type WithAttentionBlock<T: mllayer_api::attention::AttentionBlock> = Self;
+    type WithEmbedding<T: mllayer_api::embedding::Embedding> = Self;
+    type WithKvCacheStrategy<T: mllayer_api::state_cache::KvCacheStrategy> = Self;
+    type WithLayer<T: mllayer_api::Layer> = Self;
+    type WithMemoryStore<T: mllayer_api::memory::MemoryStore> = Self;
+    type WithValidator<T: mllayer_api::Validator> = Self;
+    fn with_attention_block<T: mllayer_api::attention::AttentionBlock>(self, _: T) -> Self {
         self
     }
-    fn with_embedding<T: mllayers_api::embedding::Embedding>(self, _: T) -> Self {
+    fn with_embedding<T: mllayer_api::embedding::Embedding>(self, _: T) -> Self {
         self
     }
-    fn with_kv_cache_strategy<T: mllayers_api::state_cache::KvCacheStrategy>(
+    fn with_kv_cache_strategy<T: mllayer_api::state_cache::KvCacheStrategy>(
         self,
         _: T,
     ) -> Self {
         self
     }
-    fn with_layer<T: mllayers_api::Layer>(self, _: T) -> Self {
+    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> Self {
         self
     }
-    fn with_memory_store<T: mllayers_api::memory::MemoryStore>(self, _: T) -> Self {
+    fn with_memory_store<T: mllayer_api::memory::MemoryStore>(self, _: T) -> Self {
         self
     }
-    fn with_validator<T: mllayers_api::Validator>(self, _: T) -> Self {
+    fn with_validator<T: mllayer_api::Validator>(self, _: T) -> Self {
         self
     }
-    fn build(self) -> Result<impl mllayers_api::LayerSvc, mllayers_api::BuilderError> {
+    fn build(self) -> Result<impl mllayer_api::LayerSvc, mllayer_api::BuilderError> {
         Ok(MockS)
     }
 }

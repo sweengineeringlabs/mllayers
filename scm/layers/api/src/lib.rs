@@ -1,13 +1,13 @@
 //! Architecture 4.0 contracts for `mllayers`.
 //!
 //! ```compile_fail,E0603
-//! use mllayers_api::builder::*;
+//! use mllayer_api::builder::*;
 //! ```
 //! ```compile_fail,E0603
-//! use mllayers_api::error::*;
+//! use mllayer_api::error::*;
 //! ```
 //! ```compile_fail,E0603
-//! use mllayers_api::traits::*;
+//! use mllayer_api::traits::*;
 //! ```
 
 pub mod attention;

@@ -11,7 +11,7 @@ impl Default for Sigmoid {
 
 use mlautograd::{MlResult, Tensor, TapeEntry, tape};
 use mlautograd::gradient::sigmoid::SigmoidBackward;
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl Layer for Sigmoid {
     fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {

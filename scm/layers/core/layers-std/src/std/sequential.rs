@@ -1,4 +1,4 @@
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 /// Sequential container that chains layers in order.
 pub struct Sequential {

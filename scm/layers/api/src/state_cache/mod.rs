@@ -1,10 +1,10 @@
 //! State cache theme contracts.
 //!
 //! ```compile_fail,E0603
-//! use mllayers_api::state_cache::error::*;
+//! use mllayer_api::state_cache::error::*;
 //! ```
 //! ```compile_fail,E0603
-//! use mllayers_api::state_cache::traits::*;
+//! use mllayer_api::state_cache::traits::*;
 //! ```
 
 mod error;

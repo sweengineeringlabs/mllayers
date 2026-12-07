@@ -1,6 +1,6 @@
 use mlautograd::Tensor;
-use mllayers_api::memory::MemoryStore;
-use mllayers_std::{HashEngramStore, NoMemoryStore};
+use mllayer_api::memory::MemoryStore;
+use mllayer_std::{HashEngramStore, NoMemoryStore};
 
 #[test]
 fn test_memory_store_e2e() {

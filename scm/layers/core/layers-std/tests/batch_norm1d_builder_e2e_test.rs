@@ -1,4 +1,4 @@
-use mllayers_std::*;
+use mllayer_std::*;
 
 
 // @covers: BatchNorm1dBuilder::new

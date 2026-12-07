@@ -1,5 +1,5 @@
 use mlautograd::{MlResult, Tensor};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 struct MockLayer;
 impl Layer for MockLayer {

@@ -1,6 +1,6 @@
 use mlautograd::Tensor;
-use mllayers_api::Layer;
-use mllayers_std::Linear;
+use mllayer_api::Layer;
+use mllayer_std::Linear;
 
 #[test]
 fn test_layer_e2e() {

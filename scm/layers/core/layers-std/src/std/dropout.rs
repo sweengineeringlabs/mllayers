@@ -17,7 +17,7 @@ impl Dropout {
 }
 
 use mlautograd::{BackwardOp, MlError, MlResult, Tensor, TapeEntry, tape};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 use rand::Rng;
 
 impl Layer for Dropout {

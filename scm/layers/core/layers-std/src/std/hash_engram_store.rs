@@ -28,7 +28,7 @@ impl HashEngramStore {
 }
 
 use mlautograd::{MlError, MlResult, Tensor};
-use mllayers_api::memory::MemoryStore;
+use mllayer_api::memory::MemoryStore;
 
 impl MemoryStore for HashEngramStore {
     fn id(&self) -> &str {

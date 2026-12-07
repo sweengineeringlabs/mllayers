@@ -47,7 +47,7 @@ impl BatchNorm1d {
 }
 
 use mlautograd::{BackwardOp, MlError, MlResult, Tensor, TapeEntry, tape};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl Layer for BatchNorm1d {
     fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {

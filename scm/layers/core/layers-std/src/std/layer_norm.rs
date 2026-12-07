@@ -28,7 +28,7 @@ impl LayerNorm {
 }
 
 use mlautograd::{BackwardOp, MlError, MlResult, Tensor, TapeEntry, tape};
-use mllayers_api::Layer;
+use mllayer_api::Layer;
 
 impl LayerNorm {
     fn compute(

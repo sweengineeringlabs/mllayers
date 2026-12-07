@@ -1,10 +1,10 @@
 //! Attention theme contracts.
 //!
 //! ```compile_fail,E0603
-//! use mllayers_api::attention::error::*;
+//! use mllayer_api::attention::error::*;
 //! ```
 //! ```compile_fail,E0603
-//! use mllayers_api::attention::traits::*;
+//! use mllayer_api::attention::traits::*;
 //! ```
 
 mod error;

@@ -1,7 +1,7 @@
 use mlautograd::Tensor;
-use mllayers_api::attention::AttentionBlock;
-use mllayers_api::Layer;
-use mllayers_std::{FullGqaAttention, GatedDeltaNet, RecurrentFixedState, StandardKvCache};
+use mllayer_api::attention::AttentionBlock;
+use mllayer_api::Layer;
+use mllayer_std::{FullGqaAttention, GatedDeltaNet, RecurrentFixedState, StandardKvCache};
 
 #[test]
 fn test_step_full_gqa_and_deltanet_e2e() {

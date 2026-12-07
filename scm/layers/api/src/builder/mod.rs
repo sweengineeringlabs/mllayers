@@ -1,4 +1,4 @@
-//! Builder contracts for `mllayers-api`.
+//! Builder contracts for `mllayer-api`.
 mod error;
 mod traits;
 pub use error::BuilderError;

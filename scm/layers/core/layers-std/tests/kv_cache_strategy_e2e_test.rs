@@ -1,6 +1,6 @@
 use mlautograd::Tensor;
-use mllayers_api::state_cache::KvCacheStrategy;
-use mllayers_std::{RecurrentFixedState, StandardKvCache};
+use mllayer_api::state_cache::KvCacheStrategy;
+use mllayer_std::{RecurrentFixedState, StandardKvCache};
 
 #[test]
 fn test_kv_cache_strategy_e2e() {

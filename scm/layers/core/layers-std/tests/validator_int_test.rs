@@ -1,4 +1,4 @@
-use mllayers_api::*;
+use mllayer_api::*;
 
 use mlautograd::{MlError, MlResult};
 

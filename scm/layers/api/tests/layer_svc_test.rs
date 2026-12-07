@@ -1,4 +1,4 @@
-use mllayers_api::{LayerBuilder, LayerSvc};
+use mllayer_api::{LayerBuilder, LayerSvc};
 
 #[test]
 fn test_builder_nominal_happy() {

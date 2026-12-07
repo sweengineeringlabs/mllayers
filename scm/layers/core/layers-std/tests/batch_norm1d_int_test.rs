@@ -1,5 +1,5 @@
-use mllayers_api::*;
-use mllayers_std::*;
+use mllayer_api::*;
+use mllayer_std::*;
 
 use mlautograd::Tensor;
 

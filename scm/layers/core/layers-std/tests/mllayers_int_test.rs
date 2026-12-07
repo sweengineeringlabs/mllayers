@@ -1,5 +1,5 @@
-use mllayers_api::*;
-use mllayers_std::*;
+use mllayer_api::*;
+use mllayer_std::*;
 // Integration tests for the mllayers public API.
 //
 // These tests exercise the full stack via the saf/ public surface, verifying
