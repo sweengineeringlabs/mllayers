@@ -28,3 +28,16 @@ impl Activation for SpiActivation {
         Ok(ActivateActivationResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mlautograd::Tensor;
+
+    #[test]
+    fn test_relu_numerical_values() {
+        let x = Tensor::from_vec(vec![-3.0, 0.0, 2.5], vec![1, 3]).expect("tensor");
+        let y = SpiActivation.activate(&ActivateActivationRequest::new(&x)).expect("relu").output().to_vec();
+        assert_eq!(y, vec![0.0, 0.0, 2.5]);
+    }
+}

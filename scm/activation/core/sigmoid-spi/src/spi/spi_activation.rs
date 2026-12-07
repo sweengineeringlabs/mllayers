@@ -29,3 +29,17 @@ impl Activation for SpiActivation {
         Ok(ActivateActivationResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_sigmoid_numerical_values() {
+        let x = Tensor::from_vec(vec![0.0, 2.0, -2.0], vec![1, 3]).expect("tensor");
+        let y = SpiActivation.activate(&ActivateActivationRequest::new(&x)).expect("sigmoid").output().to_vec();
+        assert!((y[0] - 0.5).abs() < 1e-6);
+        assert!((y[1] - (1.0 / (1.0 + (-2.0_f32).exp()))).abs() < 1e-5);
+        assert!((y[2] - (1.0 / (1.0 + 2.0_f32.exp()))).abs() < 1e-5);
+    }
+}

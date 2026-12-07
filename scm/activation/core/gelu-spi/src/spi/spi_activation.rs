@@ -36,3 +36,17 @@ impl Activation for SpiActivation {
         Ok(ActivateActivationResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_gelu_numerical_values() {
+        let x = Tensor::from_vec(vec![-1.0, 0.0, 1.0], vec![1, 3]).expect("tensor");
+        let y = SpiActivation.activate(&ActivateActivationRequest::new(&x)).expect("gelu").output().to_vec();
+        assert!((y[0] - (-0.1588)).abs() < 1e-3);
+        assert!(y[1].abs() < 1e-6);
+        assert!((y[2] - 0.8412).abs() < 1e-3);
+    }
+}

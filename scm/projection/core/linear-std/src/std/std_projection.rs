@@ -60,3 +60,20 @@ impl Projection for StdProjection {
         vec![&self.weight, &self.bias]
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_linear_exact_matmul_plus_bias() {
+        let lin = StdProjection {
+            weight: Tensor::from_vec(vec![1.0, 2.0, 3.0, 4.0], vec![2, 2]).expect("w"),
+            bias: Tensor::from_vec(vec![0.5, -1.0], vec![2]).expect("b"),
+        };
+        let x = Tensor::from_vec(vec![2.0, 1.0], vec![1, 2]).expect("x");
+        let y = lin.project(&ProjectProjectionRequest::new(&x)).expect("proj").output().to_vec();
+        assert!((y[0] - 4.5).abs() < 1e-5);
+        assert!((y[1] - 9.0).abs() < 1e-5);
+    }
+}

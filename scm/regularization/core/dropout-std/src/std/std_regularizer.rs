@@ -54,3 +54,21 @@ impl Regularizer for StdRegularizer {
         Ok(RegularizeRegularizerResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_dropout_eval_and_train_invariants() {
+        let reg = StdRegularizer::default();
+        let x = Tensor::from_vec(vec![1.0, 2.0, 3.0, 4.0], vec![2, 2]).expect("tensor");
+        let y_train = reg.regularize(&RegularizeRegularizerRequest::new(&x)).expect("train").output().to_vec();
+        assert_eq!(y_train.len(), 4);
+        assert!(y_train.iter().all(|v| v.is_finite()));
+
+        reg.training.store(false, Ordering::Relaxed);
+        let y_eval = reg.regularize(&RegularizeRegularizerRequest::new(&x)).expect("eval").output().to_vec();
+        assert_eq!(y_eval, vec![1.0, 2.0, 3.0, 4.0]);
+    }
+}

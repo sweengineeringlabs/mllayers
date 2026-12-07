@@ -107,3 +107,18 @@ impl AttentionBlock for SpiAttentionBlock {
         Ok(StepAttentionBlockResponse::new(projected))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_gated_deltanet_step_finite_and_constant_state() {
+        let attn = SpiAttentionBlock::default();
+        let x = Tensor::from_vec(vec![0.5, -0.5, 1.0, 0.25], vec![1, 4]).expect("x");
+        let out = attn.step(&StepAttentionBlockRequest::new(&x)).expect("step");
+        assert_eq!(out.output().shape(), &[1, 4]);
+        assert!(out.output().to_vec().iter().all(|v| v.is_finite()));
+        assert_eq!(attn.state.lock().unwrap().state.len(), 16);
+    }
+}

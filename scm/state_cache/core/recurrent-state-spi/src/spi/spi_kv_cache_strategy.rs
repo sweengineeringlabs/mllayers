@@ -109,3 +109,24 @@ impl KvCacheStrategy for SpiKvCacheStrategy {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_recurrent_state_constant_memory_and_step() {
+        let kv = SpiKvCacheStrategy::default();
+        assert!(kv.is_constant_memory());
+        let initial_bytes = kv.state_bytes();
+        assert!(initial_bytes > 0);
+        let k = Tensor::from_vec(vec![1.0, 0.0, 0.0, 0.0], vec![1, 4]).expect("k");
+        let v = Tensor::from_vec(vec![2.0, 4.0, 6.0, 8.0], vec![1, 4]).expect("v");
+        kv.push(&PushKvCacheStrategyRequest::new(&k, &v)).expect("push");
+        assert_eq!(kv.state_bytes(), initial_bytes);
+        let out = kv.attend(&AttendKvCacheStrategyRequest::new(&k)).expect("attend");
+        assert_eq!(out.output().to_vec(), vec![2.0, 4.0, 6.0, 8.0]);
+        kv.clear();
+        assert_eq!(kv.state_bytes(), initial_bytes);
+    }
+}

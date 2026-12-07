@@ -35,3 +35,20 @@ impl Activation for StdActivation {
         Ok(ActivateActivationResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_silu_numerical_values() {
+        let x = Tensor::from_vec(vec![-2.0, 0.0, 1.0], vec![1, 3]).expect("tensor");
+        let resp = StdActivation
+            .activate(&ActivateActivationRequest::new(&x))
+            .expect("activate");
+        let y = resp.output().to_vec();
+        assert!((y[0] - (-2.0 / (1.0 + 2.0_f32.exp()))).abs() < 1e-5);
+        assert!(y[1].abs() < 1e-6);
+        assert!((y[2] - (1.0 / (1.0 + (-1.0_f32).exp()))).abs() < 1e-5);
+    }
+}

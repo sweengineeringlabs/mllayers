@@ -56,3 +56,21 @@ impl MemoryStore for SpiMemoryStore {
         Ok(LookupMemoryStoreResponse::new(guard.get(&key).cloned()))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_hash_engram_store_and_lookup() {
+        let mem = SpiMemoryStore::default();
+        assert_eq!(mem.memory_bytes(), 0);
+        let v = Tensor::from_vec(vec![1.0, 2.0, 3.0, 4.0], vec![1, 4]).expect("v");
+        mem.store(&StoreMemoryStoreRequest::new(1, 2, &v)).expect("store");
+        assert!(mem.memory_bytes() > 0);
+        let got = mem.lookup(&LookupMemoryStoreRequest::new(1, 2)).expect("lookup");
+        assert_eq!(got.value().expect("hit").to_vec(), vec![1.0, 2.0, 3.0, 4.0]);
+        let miss = mem.lookup(&LookupMemoryStoreRequest::new(9, 9)).expect("miss");
+        assert!(miss.value().is_none());
+    }
+}

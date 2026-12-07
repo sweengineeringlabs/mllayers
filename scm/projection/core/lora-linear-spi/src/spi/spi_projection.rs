@@ -92,3 +92,34 @@ impl Projection for SpiProjection {
         vec![&self.lora_a, &self.lora_b]
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use mlautograd::BackwardOp;
+
+    #[test]
+    fn test_lora_linear_forward_and_backward_op() {
+        let lora = SpiProjection::default();
+        let x = Tensor::from_vec(vec![1.0, -1.0, 0.5, 2.0], vec![1, 4]).expect("x");
+        let out = lora.project(&ProjectProjectionRequest::new(&x)).expect("proj").output().clone();
+        assert_eq!(out.shape(), &[1, 4]);
+        assert!(out.to_vec().iter().all(|v| v.is_finite()));
+
+        let bwd = LoraLinearBackward {
+            input_shape: vec![1, 4],
+            lora_a_shape: vec![4, 2],
+            lora_b_shape: vec![2, 4],
+            scale: lora.scale,
+        };
+        let grad_out = Tensor::ones([1, 4]);
+        let grads = bwd.backward(
+            &grad_out,
+            &[x, lora.base_weight.clone(), lora.lora_a.clone(), lora.lora_b.clone()],
+        );
+        assert_eq!(grads.len(), 3);
+        assert_eq!(grads[0].shape(), &[1, 4]);
+        assert_eq!(grads[1].shape(), &[4, 2]);
+        assert_eq!(grads[2].shape(), &[2, 4]);
+    }
+}

@@ -88,3 +88,19 @@ impl Norm for StdNorm {
         vec![&self.gamma, &self.beta]
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_layer_norm_zero_mean_unit_var() {
+        let norm = StdNorm::default();
+        let x = Tensor::from_vec(vec![1.0, 2.0, 3.0, 4.0], vec![1, 4]).expect("tensor");
+        let y = norm.normalize(&NormalizeNormRequest::new(&x)).expect("norm").output().to_vec();
+        let mean: f32 = y.iter().sum::<f32>() / 4.0;
+        let var: f32 = y.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / 4.0;
+        assert!(mean.abs() < 1e-5);
+        assert!((var - 1.0).abs() < 1e-4);
+    }
+}

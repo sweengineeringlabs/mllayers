@@ -94,3 +94,20 @@ impl AttentionBlock for StdAttentionBlock {
         Ok(StepAttentionBlockResponse::new(projected))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_full_gqa_step_and_cache_growth() {
+        let attn = StdAttentionBlock::default();
+        let x = Tensor::from_vec(vec![0.5, -0.5, 1.0, 0.25], vec![1, 4]).expect("x");
+        let out1 = attn.step(&StepAttentionBlockRequest::new(&x)).expect("step1");
+        assert_eq!(out1.output().shape(), &[1, 4]);
+        assert!(out1.output().to_vec().iter().all(|v| v.is_finite()));
+        let out2 = attn.step(&StepAttentionBlockRequest::new(&x)).expect("step2");
+        assert_eq!(out2.output().shape(), &[1, 4]);
+        assert_eq!(attn.cache.lock().unwrap().keys.len(), 2);
+    }
+}

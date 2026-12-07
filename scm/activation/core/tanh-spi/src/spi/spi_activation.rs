@@ -29,3 +29,17 @@ impl Activation for SpiActivation {
         Ok(ActivateActivationResponse::new(output))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_tanh_numerical_values() {
+        let x = Tensor::from_vec(vec![0.0, 1.0, -1.0], vec![1, 3]).expect("tensor");
+        let y = SpiActivation.activate(&ActivateActivationRequest::new(&x)).expect("tanh").output().to_vec();
+        assert!(y[0].abs() < 1e-6);
+        assert!((y[1] - 1.0_f32.tanh()).abs() < 1e-5);
+        assert!((y[2] - (-1.0_f32).tanh()).abs() < 1e-5);
+    }
+}

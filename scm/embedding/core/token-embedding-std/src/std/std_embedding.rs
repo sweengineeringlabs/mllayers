@@ -75,3 +75,17 @@ impl Embedding for StdEmbedding {
         Ok(ProjectLogitsEmbeddingResponse::new(logits))
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_token_embedding_roundtrip_shapes() {
+        let emb = StdEmbedding::default();
+        let h = emb.embed_ids(&EmbedIdsEmbeddingRequest::new(&[0, 3])).expect("embed");
+        assert_eq!(h.output().shape(), &[2, 4]);
+        let logits = emb.project_logits(&ProjectLogitsEmbeddingRequest::new(h.output())).expect("logits");
+        assert_eq!(logits.logits().shape(), &[2, 16]);
+    }
+}
