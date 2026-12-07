@@ -16,7 +16,6 @@ pub(crate) mod vo;
 
 pub use error::layer_error::LayerError;
 pub use traits::attention_block::AttentionBlock;
-pub use traits::batch_norm1d_backward::BatchNorm1dBackward;
 pub use traits::embedding::Embedding;
 pub use traits::kv_cache_strategy::KvCacheStrategy;
 pub use traits::layer::Layer;
