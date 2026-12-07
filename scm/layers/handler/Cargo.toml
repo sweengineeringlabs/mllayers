@@ -1,0 +1,15 @@
+[package]
+name = "layers-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "layers"
+
+[lints]
+workspace = true
+
+[dependencies]
+mllayer-api = { path = "../api" }
+mllayer-std = { path = "../core/layers-std" }

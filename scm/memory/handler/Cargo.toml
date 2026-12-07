@@ -1,0 +1,15 @@
+[package]
+name = "memory-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "memory"
+
+[lints]
+workspace = true
+
+[dependencies]
+memory-api = { path = "../api" }
+no-memory-std = { path = "../core/no-memory-std" }

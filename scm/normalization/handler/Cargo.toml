@@ -1,0 +1,15 @@
+[package]
+name = "normalization-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "normalization"
+
+[lints]
+workspace = true
+
+[dependencies]
+normalization-api = { path = "../api" }
+layer-norm-std = { path = "../core/layer-norm-std" }

@@ -3,6 +3,8 @@ resolver = "2"
 members = [
     "api",
     "core/token-embedding-std",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

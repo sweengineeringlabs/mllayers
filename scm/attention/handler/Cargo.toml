@@ -1,0 +1,15 @@
+[package]
+name = "attention-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "attention"
+
+[lints]
+workspace = true
+
+[dependencies]
+attention-api = { path = "../api" }
+full-gqa-std = { path = "../core/full-gqa-std" }

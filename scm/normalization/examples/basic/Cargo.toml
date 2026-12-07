@@ -1,0 +1,18 @@
+[package]
+name = "swarch-normalization-basic-example"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "example"
+domain = "normalization"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "swarch-normalization-basic-example"
+path = "bin/main.rs"
+
+[dependencies]
+normalization-handler = { path = "../../handler" }

@@ -4,6 +4,8 @@ members = [
     "api",
     "core/layer-norm-std",
     "core/batch-norm1d-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

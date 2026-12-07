@@ -1,0 +1,15 @@
+[package]
+name = "state_cache-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "state_cache"
+
+[lints]
+workspace = true
+
+[dependencies]
+state-cache-api = { path = "../api" }
+standard-kv-std = { path = "../core/standard-kv-std" }

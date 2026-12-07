@@ -1,0 +1,18 @@
+[package]
+name = "swarch-layers-basic-example"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "example"
+domain = "layers"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "swarch-layers-basic-example"
+path = "bin/main.rs"
+
+[dependencies]
+layers-handler = { path = "../../handler" }

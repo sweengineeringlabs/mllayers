@@ -1,0 +1,15 @@
+[package]
+name = "projection-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "projection"
+
+[lints]
+workspace = true
+
+[dependencies]
+projection-api = { path = "../api" }
+linear-std = { path = "../core/linear-std" }

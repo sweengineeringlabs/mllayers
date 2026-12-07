@@ -1,0 +1,15 @@
+[package]
+name = "embedding-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "embedding"
+
+[lints]
+workspace = true
+
+[dependencies]
+embedding-api = { path = "../api" }
+token-embedding-std = { path = "../core/token-embedding-std" }

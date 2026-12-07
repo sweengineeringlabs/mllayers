@@ -1,0 +1,18 @@
+[package]
+name = "swarch-embedding-basic-example"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "example"
+domain = "embedding"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "swarch-embedding-basic-example"
+path = "bin/main.rs"
+
+[dependencies]
+embedding-handler = { path = "../../handler" }

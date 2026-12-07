@@ -3,6 +3,8 @@ resolver = "2"
 members = [
     "api",
     "core/layers-std",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

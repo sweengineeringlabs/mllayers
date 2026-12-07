@@ -1,0 +1,15 @@
+[package]
+name = "activation-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "activation"
+
+[lints]
+workspace = true
+
+[dependencies]
+activation-api = { path = "../api" }
+silu-std = { path = "../core/silu-std" }

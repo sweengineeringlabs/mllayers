@@ -4,6 +4,8 @@ members = [
     "api",
     "core/no-memory-std",
     "core/hash-engram-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

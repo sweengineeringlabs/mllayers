@@ -7,6 +7,8 @@ members = [
     "core/relu-spi",
     "core/sigmoid-spi",
     "core/tanh-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

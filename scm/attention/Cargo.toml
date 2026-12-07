@@ -4,6 +4,8 @@ members = [
     "api",
     "core/full-gqa-std",
     "core/gated-deltanet-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

@@ -1,0 +1,15 @@
+[package]
+name = "regularization-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "regularization"
+
+[lints]
+workspace = true
+
+[dependencies]
+regularization-api = { path = "../api" }
+dropout-std = { path = "../core/dropout-std" }

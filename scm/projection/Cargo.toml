@@ -5,6 +5,8 @@ members = [
     "core/linear-std",
     "core/conv1d-spi",
     "core/lora-linear-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]

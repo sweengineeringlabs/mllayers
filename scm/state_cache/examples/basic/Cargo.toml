@@ -1,0 +1,18 @@
+[package]
+name = "swarch-state_cache-basic-example"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "example"
+domain = "state_cache"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "swarch-state_cache-basic-example"
+path = "bin/main.rs"
+
+[dependencies]
+state_cache-handler = { path = "../../handler" }

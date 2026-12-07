@@ -4,6 +4,8 @@ members = [
     "api",
     "core/standard-kv-std",
     "core/recurrent-state-spi",
+    "handler",
+    "examples/basic",
 ]
 
 [workspace.package]
