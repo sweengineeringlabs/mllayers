@@ -1,6 +1,9 @@
 use super::super::builder::StdActivatorBuilder;
 use super::super::std_activation::StdActivation;
-use activation_api::{Activation, ActivatorBuilder, ActivatorSvc};
+use activation_api::{
+    ActivateActivationRequest, ActivateActivationResponse, Activation, ActivationError,
+    ActivatorBuilder, ActivatorSvc,
+};
 
 /// Standard SiLU activation service entrypoint.
 pub struct StdActivatorSvc<A = ()> {
@@ -29,5 +32,18 @@ impl Default for StdActivatorSvc<()> {
 impl<A> ActivatorSvc for StdActivatorSvc<A> {
     fn builder<T: Activation>(activation: T) -> impl ActivatorBuilder<Activation = T> {
         StdActivatorBuilder::from(activation)
+    }
+}
+
+impl Activation for StdActivatorSvc<()> {
+    fn id(&self) -> &str {
+        self._default.id()
+    }
+
+    fn activate(
+        &self,
+        request: &ActivateActivationRequest<'_>,
+    ) -> Result<ActivateActivationResponse, ActivationError> {
+        self._default.activate(request)
     }
 }
