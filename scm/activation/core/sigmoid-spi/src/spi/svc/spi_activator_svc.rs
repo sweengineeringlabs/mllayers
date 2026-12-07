@@ -1,9 +1,6 @@
 use super::super::builder::SpiActivatorBuilder;
 use super::super::spi_activation::SpiActivation;
-use activation_api::{
-    ActivateActivationRequest, ActivateActivationResponse, Activation, ActivationError,
-    ActivatorBuilder, ActivatorSvc,
-};
+use activation_api::{Activation, ActivatorBuilder, ActivatorSvc};
 
 /// Sigmoid activation SPI service entrypoint.
 pub struct SpiActivatorSvc<A = ()> {
@@ -32,18 +29,5 @@ impl Default for SpiActivatorSvc<()> {
 impl<A> ActivatorSvc for SpiActivatorSvc<A> {
     fn builder<T: Activation>(activation: T) -> impl ActivatorBuilder<Activation = T> {
         SpiActivatorBuilder::from(activation)
-    }
-}
-
-impl Activation for SpiActivatorSvc<()> {
-    fn id(&self) -> &str {
-        self._default.id()
-    }
-
-    fn activate(
-        &self,
-        request: &ActivateActivationRequest<'_>,
-    ) -> Result<ActivateActivationResponse, ActivationError> {
-        self._default.activate(request)
     }
 }

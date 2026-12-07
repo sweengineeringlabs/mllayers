@@ -1,9 +1,6 @@
 use super::super::builder::StdLayerBuilder;
 use super::super::std_layer::StdLayer;
-use mlautograd::Tensor;
-use mllayer_api::{
-    ForwardLayerRequest, ForwardLayerResponse, Layer, LayerBuilder, LayerError, LayerSvc,
-};
+use mllayer_api::{Layer, LayerBuilder, LayerSvc};
 
 /// Composed pure-Rust layer pipeline assembled via [`StdLayerBuilder`].
 pub struct StdLayerSvc<L = ()> {
@@ -32,15 +29,5 @@ impl<L> From<L> for StdLayerSvc<L> {
             _layer: layer,
             _default: StdLayer,
         }
-    }
-}
-
-impl Layer for StdLayerSvc<()> {
-    fn forward(&self, request: &ForwardLayerRequest<'_>) -> Result<ForwardLayerResponse, LayerError> {
-        self._default.forward(request)
-    }
-
-    fn parameters(&self) -> Vec<&Tensor> {
-        self._default.parameters()
     }
 }

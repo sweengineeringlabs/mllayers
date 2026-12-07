@@ -1,10 +1,6 @@
 use super::super::builder::SpiProjectorBuilder;
 use super::super::spi_projection::SpiProjection;
-use mlautograd::Tensor;
-use projection_api::{
-    ProjectProjectionRequest, ProjectProjectionResponse, Projection, ProjectionError,
-    ProjectorBuilder, ProjectorSvc,
-};
+use projection_api::{Projection, ProjectorBuilder, ProjectorSvc};
 
 /// LoRA Linear SPI projection service entrypoint.
 pub struct SpiProjectorSvc<P = ()> {
@@ -33,22 +29,5 @@ impl Default for SpiProjectorSvc<()> {
 impl<P> ProjectorSvc for SpiProjectorSvc<P> {
     fn builder<T: Projection>(projection: T) -> impl ProjectorBuilder<Projection = T> {
         SpiProjectorBuilder::from(projection)
-    }
-}
-
-impl Projection for SpiProjectorSvc<()> {
-    fn id(&self) -> &str {
-        self._default.id()
-    }
-
-    fn project(
-        &self,
-        request: &ProjectProjectionRequest<'_>,
-    ) -> Result<ProjectProjectionResponse, ProjectionError> {
-        self._default.project(request)
-    }
-
-    fn parameters(&self) -> Vec<&Tensor> {
-        self._default.parameters()
     }
 }
