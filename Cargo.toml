@@ -26,6 +26,9 @@ rand = "0.8"
 unwrap_used = "deny"
 expect_used = "deny"
 
+[package.metadata.arch]
+package_kind = "lib"
+
 [package.metadata.struct-engine]
 application_type = "lib"
 service_type = "layers-engine"
