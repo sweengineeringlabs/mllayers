@@ -3,7 +3,8 @@ use mllayer_api::attention::AttentionBlock;
 use mllayer_api::embedding::Embedding;
 use mllayer_api::memory::MemoryStore;
 use mllayer_api::state_cache::KvCacheStrategy;
-use mllayer_api::{BuilderError, Layer, LayerBuilder, LayerError, LayerSvc, Validator};
+use mllayer_api::validation::Validator;
+use mllayer_api::{BuilderError, Layer, LayerBuilder, LayerError, LayerSvc};
 
 /// Composed pure-Rust layer pipeline assembled via [`StdLayerBuilder`].
 pub struct StdLayerSvc<A, E, K, L, M, V> {
@@ -16,8 +17,8 @@ pub struct StdLayerSvc<A, E, K, L, M, V> {
 }
 
 impl<A, E, K, L, M, V> LayerSvc for StdLayerSvc<A, E, K, L, M, V> {
-    fn builder() -> impl LayerBuilder {
-        StdLayerBuilder::<(), (), (), (), (), ()>::new()
+    fn builder<T: Layer>(layer: T) -> impl LayerBuilder {
+        StdLayerBuilder::<(), (), (), (), (), ()>::new().with_layer(layer)
     }
 }
 

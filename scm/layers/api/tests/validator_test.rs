@@ -1,5 +1,5 @@
 use mlautograd::{MlError, MlResult};
-use mllayer_api::Validator;
+use mllayer_api::validation::Validator;
 
 struct OkVal;
 impl Validator for OkVal {

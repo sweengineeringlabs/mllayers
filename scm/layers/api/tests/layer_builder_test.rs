@@ -50,7 +50,7 @@ fn test_build_invalid_error() {}
 struct MockB;
 struct MockS;
 impl mllayer_api::LayerSvc for MockS {
-    fn builder() -> impl LayerBuilder {
+    fn builder<L: mllayer_api::Layer>(_: L) -> impl LayerBuilder {
         MockB
     }
 }
@@ -60,7 +60,7 @@ impl LayerBuilder for MockB {
     type WithKvCacheStrategy<T: mllayer_api::state_cache::KvCacheStrategy> = Self;
     type WithLayer<T: mllayer_api::Layer> = Self;
     type WithMemoryStore<T: mllayer_api::memory::MemoryStore> = Self;
-    type WithValidator<T: mllayer_api::Validator> = Self;
+    type WithValidator<T: mllayer_api::validation::Validator> = Self;
     fn with_attention_block<T: mllayer_api::attention::AttentionBlock>(self, _: T) -> Self {
         self
     }
@@ -79,7 +79,7 @@ impl LayerBuilder for MockB {
     fn with_memory_store<T: mllayer_api::memory::MemoryStore>(self, _: T) -> Self {
         self
     }
-    fn with_validator<T: mllayer_api::Validator>(self, _: T) -> Self {
+    fn with_validator<T: mllayer_api::validation::Validator>(self, _: T) -> Self {
         self
     }
     fn build(self) -> Result<impl mllayer_api::LayerSvc, mllayer_api::BuilderError> {

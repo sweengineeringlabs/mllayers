@@ -14,6 +14,7 @@ pub mod attention;
 pub mod embedding;
 pub mod memory;
 pub mod state_cache;
+pub mod validation;
 
 mod builder;
 mod error;
@@ -23,4 +24,3 @@ pub use builder::{BuilderError, LayerBuilder};
 pub use error::layer_error::LayerError;
 pub use traits::layer::Layer;
 pub use traits::layer_svc::LayerSvc;
-pub use traits::validator::Validator;

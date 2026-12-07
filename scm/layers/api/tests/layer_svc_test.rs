@@ -11,8 +11,8 @@ fn test_builder_boundary_edge() {
 }
 #[test]
 fn test_builder_invalid_error() {
-    fn _check<S: LayerSvc>() {
-        let _ = S::builder;
+    fn _check<S: LayerSvc, L: mllayer_api::Layer>() {
+        let _ = S::builder::<L>;
     }
     fn _check_b<B: LayerBuilder>() {}
 }
