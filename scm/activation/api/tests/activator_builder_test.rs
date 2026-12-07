@@ -12,19 +12,19 @@ impl Activation for MockAct {
 }
 struct MockS;
 impl ActivatorSvc for MockS {
-    fn builder<A: Activation>(_: A) -> impl ActivatorBuilder<Activation = A> {
-        MockB::<A>(core::marker::PhantomData)
+    fn builder<A: Activation>(a: A) -> impl ActivatorBuilder<Activation = A> {
+        MockB::<A>(a)
     }
 }
-struct MockB<A>(core::marker::PhantomData<A>);
+struct MockB<A>(A);
 impl<A: Activation> ActivatorBuilder for MockB<A> {
     type Activation = A;
     type WithActivation<T: Activation> = MockB<T>;
-    fn with_activation<T: Activation>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_activation<T: Activation>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl ActivatorSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl Activation, BuilderError> {
+        Ok(self.0)
     }
 }
 

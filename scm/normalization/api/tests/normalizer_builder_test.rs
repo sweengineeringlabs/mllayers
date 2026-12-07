@@ -14,19 +14,19 @@ impl Norm for MockNorm {
 }
 struct MockS;
 impl NormalizerSvc for MockS {
-    fn builder<N: Norm>(_: N) -> impl NormalizerBuilder<Norm = N> {
-        MockB::<N>(core::marker::PhantomData)
+    fn builder<N: Norm>(n: N) -> impl NormalizerBuilder<Norm = N> {
+        MockB::<N>(n)
     }
 }
-struct MockB<N>(core::marker::PhantomData<N>);
+struct MockB<N>(N);
 impl<N: Norm> NormalizerBuilder for MockB<N> {
     type Norm = N;
     type WithNorm<T: Norm> = MockB<T>;
-    fn with_norm<T: Norm>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_norm<T: Norm>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl NormalizerSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl Norm, BuilderError> {
+        Ok(self.0)
     }
 }
 

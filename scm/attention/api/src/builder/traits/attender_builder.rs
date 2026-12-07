@@ -1,6 +1,6 @@
-use crate::{AttenderSvc, AttentionBlock, BuilderError};
+use crate::{AttentionBlock, BuilderError};
 
-/// Type-state builder contract for constructing an [`AttenderSvc`].
+/// Type-state builder contract for constructing an [`AttentionBlock`].
 ///
 /// ```compile_fail,E0277
 /// use attention_api::AttenderBuilder;
@@ -15,5 +15,5 @@ pub trait AttenderBuilder: Sized {
         self,
         attention_block: T,
     ) -> Self::WithAttentionBlock<T>;
-    fn build(self) -> Result<impl AttenderSvc, BuilderError>;
+    fn build(self) -> Result<impl AttentionBlock, BuilderError>;
 }

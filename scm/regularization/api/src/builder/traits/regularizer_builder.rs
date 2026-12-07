@@ -1,6 +1,6 @@
-use crate::{BuilderError, Regularizer, RegularizerSvc};
+use crate::{BuilderError, Regularizer};
 
-/// Type-state builder contract for constructing a [`RegularizerSvc`].
+/// Type-state builder contract for constructing a [`Regularizer`].
 ///
 /// ```compile_fail,E0277
 /// use regularization_api::RegularizerBuilder;
@@ -12,5 +12,5 @@ pub trait RegularizerBuilder: Sized {
     type WithRegularizer<T: Regularizer>: RegularizerBuilder<Regularizer = T>;
 
     fn with_regularizer<T: Regularizer>(self, regularizer: T) -> Self::WithRegularizer<T>;
-    fn build(self) -> Result<impl RegularizerSvc, BuilderError>;
+    fn build(self) -> Result<impl Regularizer, BuilderError>;
 }

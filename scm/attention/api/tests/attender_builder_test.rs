@@ -12,19 +12,19 @@ impl AttentionBlock for MockAttn {
 }
 struct MockS;
 impl AttenderSvc for MockS {
-    fn builder<A: AttentionBlock>(_: A) -> impl AttenderBuilder<AttentionBlock = A> {
-        MockB::<A>(core::marker::PhantomData)
+    fn builder<A: AttentionBlock>(a: A) -> impl AttenderBuilder<AttentionBlock = A> {
+        MockB::<A>(a)
     }
 }
-struct MockB<A>(core::marker::PhantomData<A>);
+struct MockB<A>(A);
 impl<A: AttentionBlock> AttenderBuilder for MockB<A> {
     type AttentionBlock = A;
     type WithAttentionBlock<T: AttentionBlock> = MockB<T>;
-    fn with_attention_block<T: AttentionBlock>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_attention_block<T: AttentionBlock>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl AttenderSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl AttentionBlock, BuilderError> {
+        Ok(self.0)
     }
 }
 

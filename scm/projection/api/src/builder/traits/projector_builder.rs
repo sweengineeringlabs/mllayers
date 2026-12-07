@@ -1,6 +1,6 @@
-use crate::{BuilderError, Projection, ProjectorSvc};
+use crate::{BuilderError, Projection};
 
-/// Type-state builder contract for constructing a [`ProjectorSvc`].
+/// Type-state builder contract for constructing a [`Projection`].
 ///
 /// ```compile_fail,E0277
 /// use projection_api::ProjectorBuilder;
@@ -12,5 +12,5 @@ pub trait ProjectorBuilder: Sized {
     type WithProjection<T: Projection>: ProjectorBuilder<Projection = T>;
 
     fn with_projection<T: Projection>(self, projection: T) -> Self::WithProjection<T>;
-    fn build(self) -> Result<impl ProjectorSvc, BuilderError>;
+    fn build(self) -> Result<impl Projection, BuilderError>;
 }

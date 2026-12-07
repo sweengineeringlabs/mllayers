@@ -11,7 +11,9 @@ fn test_with_layer_boundary_edge() {}
 #[test]
 fn test_with_layer_invalid_error() {}
 #[test]
-fn test_build_nominal_happy() {}
+fn test_build_nominal_happy() {
+    assert!(<MockS as mllayer_api::LayerSvc>::builder(MockLayer).build().is_ok());
+}
 #[test]
 fn test_build_boundary_edge() {}
 #[test]
@@ -33,30 +35,30 @@ impl mllayer_api::Layer for MockLayer {
 struct MockB;
 struct MockS;
 impl mllayer_api::LayerSvc for MockS {
-    fn builder<L: mllayer_api::Layer>(_: L) -> impl LayerBuilder<Layer = L> {
-        MockB2::<L>(core::marker::PhantomData)
+    fn builder<L: mllayer_api::Layer>(l: L) -> impl LayerBuilder<Layer = L> {
+        MockB2::<L>(l)
     }
 }
-struct MockB2<L>(core::marker::PhantomData<L>);
+struct MockB2<L>(L);
 impl<L: mllayer_api::Layer> LayerBuilder for MockB2<L> {
     type Layer = L;
     type WithLayer<T: mllayer_api::Layer> = MockB2<T>;
 
-    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> MockB2<T> {
-        MockB2(core::marker::PhantomData)
+    fn with_layer<T: mllayer_api::Layer>(self, v: T) -> MockB2<T> {
+        MockB2(v)
     }
-    fn build(self) -> Result<impl mllayer_api::LayerSvc, mllayer_api::BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl mllayer_api::Layer, mllayer_api::BuilderError> {
+        Ok(self.0)
     }
 }
 impl LayerBuilder for MockB {
     type Layer = MockLayer;
     type WithLayer<T: mllayer_api::Layer> = MockB2<T>;
 
-    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> MockB2<T> {
-        MockB2(core::marker::PhantomData)
+    fn with_layer<T: mllayer_api::Layer>(self, v: T) -> MockB2<T> {
+        MockB2(v)
     }
-    fn build(self) -> Result<impl mllayer_api::LayerSvc, mllayer_api::BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl mllayer_api::Layer, mllayer_api::BuilderError> {
+        Ok(MockLayer)
     }
 }

@@ -1,6 +1,6 @@
-use crate::{BuilderError, KvCacheStrategy, StateCacherSvc};
+use crate::{BuilderError, KvCacheStrategy};
 
-/// Type-state builder contract for constructing a [`StateCacherSvc`].
+/// Type-state builder contract for constructing a [`KvCacheStrategy`].
 ///
 /// ```compile_fail,E0277
 /// use state_cache_api::StateCacherBuilder;
@@ -15,5 +15,5 @@ pub trait StateCacherBuilder: Sized {
         self,
         kv_cache_strategy: T,
     ) -> Self::WithKvCacheStrategy<T>;
-    fn build(self) -> Result<impl StateCacherSvc, BuilderError>;
+    fn build(self) -> Result<impl KvCacheStrategy, BuilderError>;
 }

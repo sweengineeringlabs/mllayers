@@ -12,19 +12,19 @@ impl Regularizer for MockReg {
 }
 struct MockS;
 impl RegularizerSvc for MockS {
-    fn builder<R: Regularizer>(_: R) -> impl RegularizerBuilder<Regularizer = R> {
-        MockB::<R>(core::marker::PhantomData)
+    fn builder<R: Regularizer>(r: R) -> impl RegularizerBuilder<Regularizer = R> {
+        MockB::<R>(r)
     }
 }
-struct MockB<R>(core::marker::PhantomData<R>);
+struct MockB<R>(R);
 impl<R: Regularizer> RegularizerBuilder for MockB<R> {
     type Regularizer = R;
     type WithRegularizer<T: Regularizer> = MockB<T>;
-    fn with_regularizer<T: Regularizer>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_regularizer<T: Regularizer>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl RegularizerSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl Regularizer, BuilderError> {
+        Ok(self.0)
     }
 }
 

@@ -1,6 +1,6 @@
-use crate::{BuilderError, MemoryStore, MemorizerSvc};
+use crate::{BuilderError, MemoryStore};
 
-/// Type-state builder contract for constructing a [`MemorizerSvc`].
+/// Type-state builder contract for constructing a [`MemoryStore`].
 ///
 /// ```compile_fail,E0277
 /// use memory_api::MemorizerBuilder;
@@ -12,5 +12,5 @@ pub trait MemorizerBuilder: Sized {
     type WithMemoryStore<T: MemoryStore>: MemorizerBuilder<MemoryStore = T>;
 
     fn with_memory_store<T: MemoryStore>(self, memory_store: T) -> Self::WithMemoryStore<T>;
-    fn build(self) -> Result<impl MemorizerSvc, BuilderError>;
+    fn build(self) -> Result<impl MemoryStore, BuilderError>;
 }

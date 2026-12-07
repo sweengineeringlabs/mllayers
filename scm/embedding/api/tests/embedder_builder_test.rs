@@ -19,19 +19,19 @@ impl Embedding for MockEmbed {
 }
 struct MockS;
 impl EmbedderSvc for MockS {
-    fn builder<E: Embedding>(_: E) -> impl EmbedderBuilder<Embedding = E> {
-        MockB::<E>(core::marker::PhantomData)
+    fn builder<E: Embedding>(e: E) -> impl EmbedderBuilder<Embedding = E> {
+        MockB::<E>(e)
     }
 }
-struct MockB<E>(core::marker::PhantomData<E>);
+struct MockB<E>(E);
 impl<E: Embedding> EmbedderBuilder for MockB<E> {
     type Embedding = E;
     type WithEmbedding<T: Embedding> = MockB<T>;
-    fn with_embedding<T: Embedding>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_embedding<T: Embedding>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl EmbedderSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl Embedding, BuilderError> {
+        Ok(self.0)
     }
 }
 

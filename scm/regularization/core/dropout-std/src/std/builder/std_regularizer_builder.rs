@@ -1,5 +1,4 @@
-use super::super::svc::StdRegularizerSvc;
-use regularization_api::{BuilderError, Regularizer, RegularizerBuilder, RegularizerSvc};
+use regularization_api::{BuilderError, Regularizer, RegularizerBuilder};
 
 pub(crate) struct StdRegularizerBuilder<R> {
     regularizer: R,
@@ -19,7 +18,7 @@ impl<R: Regularizer> RegularizerBuilder for StdRegularizerBuilder<R> {
         StdRegularizerBuilder { regularizer }
     }
 
-    fn build(self) -> Result<impl RegularizerSvc, BuilderError> {
-        Ok(StdRegularizerSvc::from(self.regularizer))
+    fn build(self) -> Result<impl Regularizer, BuilderError> {
+        Ok(self.regularizer)
     }
 }

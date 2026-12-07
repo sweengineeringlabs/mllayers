@@ -1,5 +1,4 @@
-use super::super::svc::SpiAttenderSvc;
-use attention_api::{AttenderBuilder, AttenderSvc, AttentionBlock, BuilderError};
+use attention_api::{AttenderBuilder, AttentionBlock, BuilderError};
 
 pub(crate) struct SpiAttenderBuilder<A> {
     attention_block: A,
@@ -22,7 +21,7 @@ impl<A: AttentionBlock> AttenderBuilder for SpiAttenderBuilder<A> {
         SpiAttenderBuilder { attention_block }
     }
 
-    fn build(self) -> Result<impl AttenderSvc, BuilderError> {
-        Ok(SpiAttenderSvc::from(self.attention_block))
+    fn build(self) -> Result<impl AttentionBlock, BuilderError> {
+        Ok(self.attention_block)
     }
 }

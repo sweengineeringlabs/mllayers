@@ -19,19 +19,19 @@ impl KvCacheStrategy for MockCache {
 }
 struct MockS;
 impl StateCacherSvc for MockS {
-    fn builder<K: KvCacheStrategy>(_: K) -> impl StateCacherBuilder<KvCacheStrategy = K> {
-        MockB::<K>(core::marker::PhantomData)
+    fn builder<K: KvCacheStrategy>(k: K) -> impl StateCacherBuilder<KvCacheStrategy = K> {
+        MockB::<K>(k)
     }
 }
-struct MockB<K>(core::marker::PhantomData<K>);
+struct MockB<K>(K);
 impl<K: KvCacheStrategy> StateCacherBuilder for MockB<K> {
     type KvCacheStrategy = K;
     type WithKvCacheStrategy<T: KvCacheStrategy> = MockB<T>;
-    fn with_kv_cache_strategy<T: KvCacheStrategy>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_kv_cache_strategy<T: KvCacheStrategy>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl StateCacherSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl KvCacheStrategy, BuilderError> {
+        Ok(self.0)
     }
 }
 

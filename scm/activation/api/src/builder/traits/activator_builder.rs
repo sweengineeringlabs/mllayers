@@ -1,7 +1,7 @@
 use super::super::error::BuilderError;
-use crate::{Activation, ActivatorSvc};
+use crate::Activation;
 
-/// Type-state builder contract for constructing an [`ActivatorSvc`].
+/// Type-state builder contract for constructing an [`Activation`].
 ///
 /// ```compile_fail,E0277
 /// use activation_api::ActivatorBuilder;
@@ -13,5 +13,5 @@ pub trait ActivatorBuilder: Sized {
     type WithActivation<T: Activation>: ActivatorBuilder<Activation = T>;
 
     fn with_activation<T: Activation>(self, activation: T) -> Self::WithActivation<T>;
-    fn build(self) -> Result<impl ActivatorSvc, BuilderError>;
+    fn build(self) -> Result<impl Activation, BuilderError>;
 }

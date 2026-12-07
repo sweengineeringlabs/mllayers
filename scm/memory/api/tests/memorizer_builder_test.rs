@@ -16,19 +16,19 @@ impl MemoryStore for MockMem {
 }
 struct MockS;
 impl MemorizerSvc for MockS {
-    fn builder<M: MemoryStore>(_: M) -> impl MemorizerBuilder<MemoryStore = M> {
-        MockB::<M>(core::marker::PhantomData)
+    fn builder<M: MemoryStore>(m: M) -> impl MemorizerBuilder<MemoryStore = M> {
+        MockB::<M>(m)
     }
 }
-struct MockB<M>(core::marker::PhantomData<M>);
+struct MockB<M>(M);
 impl<M: MemoryStore> MemorizerBuilder for MockB<M> {
     type MemoryStore = M;
     type WithMemoryStore<T: MemoryStore> = MockB<T>;
-    fn with_memory_store<T: MemoryStore>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_memory_store<T: MemoryStore>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl MemorizerSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl MemoryStore, BuilderError> {
+        Ok(self.0)
     }
 }
 

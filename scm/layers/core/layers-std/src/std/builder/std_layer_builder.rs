@@ -1,14 +1,13 @@
-use super::super::svc::StdLayerSvc;
-use mllayer_api::{BuilderError, Layer, LayerBuilder, LayerError};
+use mllayer_api::{BuilderError, Layer, LayerBuilder};
 
-/// Type-state builder implementing [`LayerBuilder`] for [`StdLayerSvc`].
+/// Type-state builder implementing [`LayerBuilder`] for [`Layer`].
 pub(crate) struct StdLayerBuilder<L> {
-    layer: Option<L>,
+    layer: L,
 }
 
 impl<L: Layer> From<L> for StdLayerBuilder<L> {
     fn from(layer: L) -> Self {
-        Self { layer: Some(layer) }
+        Self { layer }
     }
 }
 
@@ -17,13 +16,10 @@ impl<L: Layer> LayerBuilder for StdLayerBuilder<L> {
     type WithLayer<T: Layer> = StdLayerBuilder<T>;
 
     fn with_layer<T: Layer>(self, layer: T) -> Self::WithLayer<T> {
-        StdLayerBuilder { layer: Some(layer) }
+        StdLayerBuilder { layer }
     }
 
-    fn build(self) -> Result<impl mllayer_api::LayerSvc, BuilderError> {
-        let Some(layer) = self.layer else {
-            return Err(LayerError::InvalidConfig("missing layer".to_owned()));
-        };
-        Ok(StdLayerSvc::from(layer))
+    fn build(self) -> Result<impl Layer, BuilderError> {
+        Ok(self.layer)
     }
 }

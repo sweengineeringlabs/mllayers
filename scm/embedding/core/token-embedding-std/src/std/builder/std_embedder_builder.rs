@@ -1,5 +1,4 @@
-use super::super::svc::StdEmbedderSvc;
-use embedding_api::{BuilderError, EmbedderBuilder, EmbedderSvc, Embedding};
+use embedding_api::{BuilderError, EmbedderBuilder, Embedding};
 
 pub(crate) struct StdEmbedderBuilder<E> {
     embedding: E,
@@ -19,7 +18,7 @@ impl<E: Embedding> EmbedderBuilder for StdEmbedderBuilder<E> {
         StdEmbedderBuilder { embedding }
     }
 
-    fn build(self) -> Result<impl EmbedderSvc, BuilderError> {
-        Ok(StdEmbedderSvc::from(self.embedding))
+    fn build(self) -> Result<impl Embedding, BuilderError> {
+        Ok(self.embedding)
     }
 }

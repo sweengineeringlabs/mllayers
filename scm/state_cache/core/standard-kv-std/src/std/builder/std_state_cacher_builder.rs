@@ -1,5 +1,4 @@
-use super::super::svc::StdStateCacherSvc;
-use state_cache_api::{BuilderError, KvCacheStrategy, StateCacherBuilder, StateCacherSvc};
+use state_cache_api::{BuilderError, KvCacheStrategy, StateCacherBuilder};
 
 pub(crate) struct StdStateCacherBuilder<K> {
     kv_cache_strategy: K,
@@ -22,7 +21,7 @@ impl<K: KvCacheStrategy> StateCacherBuilder for StdStateCacherBuilder<K> {
         StdStateCacherBuilder { kv_cache_strategy }
     }
 
-    fn build(self) -> Result<impl StateCacherSvc, BuilderError> {
-        Ok(StdStateCacherSvc::from(self.kv_cache_strategy))
+    fn build(self) -> Result<impl KvCacheStrategy, BuilderError> {
+        Ok(self.kv_cache_strategy)
     }
 }

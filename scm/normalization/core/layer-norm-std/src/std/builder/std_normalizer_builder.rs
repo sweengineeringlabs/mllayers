@@ -1,5 +1,4 @@
-use super::super::svc::StdNormalizerSvc;
-use normalization_api::{BuilderError, Norm, NormalizerBuilder, NormalizerSvc};
+use normalization_api::{BuilderError, Norm, NormalizerBuilder};
 
 pub(crate) struct StdNormalizerBuilder<N> {
     norm: N,
@@ -19,7 +18,7 @@ impl<N: Norm> NormalizerBuilder for StdNormalizerBuilder<N> {
         StdNormalizerBuilder { norm }
     }
 
-    fn build(self) -> Result<impl NormalizerSvc, BuilderError> {
-        Ok(StdNormalizerSvc::from(self.norm))
+    fn build(self) -> Result<impl Norm, BuilderError> {
+        Ok(self.norm)
     }
 }

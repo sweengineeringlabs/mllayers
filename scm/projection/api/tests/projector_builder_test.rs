@@ -14,19 +14,19 @@ impl Projection for MockProj {
 }
 struct MockS;
 impl ProjectorSvc for MockS {
-    fn builder<P: Projection>(_: P) -> impl ProjectorBuilder<Projection = P> {
-        MockB::<P>(core::marker::PhantomData)
+    fn builder<P: Projection>(p: P) -> impl ProjectorBuilder<Projection = P> {
+        MockB::<P>(p)
     }
 }
-struct MockB<P>(core::marker::PhantomData<P>);
+struct MockB<P>(P);
 impl<P: Projection> ProjectorBuilder for MockB<P> {
     type Projection = P;
     type WithProjection<T: Projection> = MockB<T>;
-    fn with_projection<T: Projection>(self, _: T) -> MockB<T> {
-        MockB(core::marker::PhantomData)
+    fn with_projection<T: Projection>(self, v: T) -> MockB<T> {
+        MockB(v)
     }
-    fn build(self) -> Result<impl ProjectorSvc, BuilderError> {
-        Ok(MockS)
+    fn build(self) -> Result<impl Projection, BuilderError> {
+        Ok(self.0)
     }
 }
 

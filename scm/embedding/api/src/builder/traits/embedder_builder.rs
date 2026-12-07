@@ -1,6 +1,6 @@
-use crate::{BuilderError, EmbedderSvc, Embedding};
+use crate::{BuilderError, Embedding};
 
-/// Type-state builder contract for constructing an [`EmbedderSvc`].
+/// Type-state builder contract for constructing an [`Embedding`].
 ///
 /// ```compile_fail,E0277
 /// use embedding_api::EmbedderBuilder;
@@ -12,5 +12,5 @@ pub trait EmbedderBuilder: Sized {
     type WithEmbedding<T: Embedding>: EmbedderBuilder<Embedding = T>;
 
     fn with_embedding<T: Embedding>(self, embedding: T) -> Self::WithEmbedding<T>;
-    fn build(self) -> Result<impl EmbedderSvc, BuilderError>;
+    fn build(self) -> Result<impl Embedding, BuilderError>;
 }

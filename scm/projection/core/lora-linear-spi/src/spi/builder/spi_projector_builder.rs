@@ -1,5 +1,4 @@
-use super::super::svc::SpiProjectorSvc;
-use projection_api::{BuilderError, Projection, ProjectorBuilder, ProjectorSvc};
+use projection_api::{BuilderError, Projection, ProjectorBuilder};
 
 pub(crate) struct SpiProjectorBuilder<P> {
     projection: P,
@@ -19,7 +18,7 @@ impl<P: Projection> ProjectorBuilder for SpiProjectorBuilder<P> {
         SpiProjectorBuilder { projection }
     }
 
-    fn build(self) -> Result<impl ProjectorSvc, BuilderError> {
-        Ok(SpiProjectorSvc::from(self.projection))
+    fn build(self) -> Result<impl Projection, BuilderError> {
+        Ok(self.projection)
     }
 }

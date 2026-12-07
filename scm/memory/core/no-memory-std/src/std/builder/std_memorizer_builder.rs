@@ -1,5 +1,4 @@
-use super::super::svc::StdMemorizerSvc;
-use memory_api::{BuilderError, MemoryStore, MemorizerBuilder, MemorizerSvc};
+use memory_api::{BuilderError, MemoryStore, MemorizerBuilder};
 
 pub(crate) struct StdMemorizerBuilder<M> {
     memory_store: M,
@@ -19,7 +18,7 @@ impl<M: MemoryStore> MemorizerBuilder for StdMemorizerBuilder<M> {
         StdMemorizerBuilder { memory_store }
     }
 
-    fn build(self) -> Result<impl MemorizerSvc, BuilderError> {
-        Ok(StdMemorizerSvc::from(self.memory_store))
+    fn build(self) -> Result<impl MemoryStore, BuilderError> {
+        Ok(self.memory_store)
     }
 }

@@ -1,5 +1,4 @@
-use super::super::svc::StdProjectorSvc;
-use projection_api::{BuilderError, Projection, ProjectorBuilder, ProjectorSvc};
+use projection_api::{BuilderError, Projection, ProjectorBuilder};
 
 pub(crate) struct StdProjectorBuilder<P> {
     projection: P,
@@ -19,7 +18,7 @@ impl<P: Projection> ProjectorBuilder for StdProjectorBuilder<P> {
         StdProjectorBuilder { projection }
     }
 
-    fn build(self) -> Result<impl ProjectorSvc, BuilderError> {
-        Ok(StdProjectorSvc::from(self.projection))
+    fn build(self) -> Result<impl Projection, BuilderError> {
+        Ok(self.projection)
     }
 }

@@ -16,12 +16,24 @@ pub(crate) struct StdAttentionBlock {
 impl Default for StdAttentionBlock {
     fn default() -> Self {
         let dim = 4;
+        let mk_proj = || {
+            let scale = (6.0_f32 / (dim * 2) as f32).sqrt();
+            let mut weight = Tensor::randn([dim, dim]).mul_scalar_raw(scale);
+            weight.set_requires_grad(true);
+            let mut bias = Tensor::zeros([dim]);
+            bias.set_requires_grad(true);
+            Proj { weight, bias }
+        };
         Self {
-            q_proj: Proj::new(dim),
-            k_proj: Proj::new(dim),
-            v_proj: Proj::new(dim),
-            o_proj: Proj::new(dim),
-            cache: KvState::new(dim),
+            q_proj: mk_proj(),
+            k_proj: mk_proj(),
+            v_proj: mk_proj(),
+            o_proj: mk_proj(),
+            cache: Mutex::new(KvState {
+                keys: Vec::new(),
+                vals: Vec::new(),
+                dim,
+            }),
         }
     }
 }

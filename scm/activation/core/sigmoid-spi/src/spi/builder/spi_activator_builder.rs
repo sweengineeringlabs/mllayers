@@ -1,5 +1,4 @@
-use super::super::svc::SpiActivatorSvc;
-use activation_api::{Activation, ActivatorBuilder, ActivatorSvc, BuilderError};
+use activation_api::{Activation, ActivatorBuilder, BuilderError};
 
 pub(crate) struct SpiActivatorBuilder<A> {
     activation: A,
@@ -19,7 +18,7 @@ impl<A: Activation> ActivatorBuilder for SpiActivatorBuilder<A> {
         SpiActivatorBuilder { activation }
     }
 
-    fn build(self) -> Result<impl ActivatorSvc, BuilderError> {
-        Ok(SpiActivatorSvc::from(self.activation))
+    fn build(self) -> Result<impl Activation, BuilderError> {
+        Ok(self.activation)
     }
 }
