@@ -135,10 +135,10 @@ Differentiable operations integrate with `mlautograd`: forward passes record `Ba
 
 ## Design Decisions
 
-- **Package-level swappability over sum-type enums:** Enum multiplexers (`Std*`) inside a single crate were eliminated in favor of separate `*-std` and `*-spi` crates ([mllayers#7](https://github.com/sweengineeringlabs/mllayers/issues/7)).
-- **`Svc -> Builder -> DomainTrait` directionality:** `*Builder::build()` returns `Result<impl DomainTrait, BuilderError>`, keeping `*Builder` decoupled from `*Svc`.
-- **Self-contained domain workspaces:** Each `scm/<domain>/Cargo.toml` avoids cross-domain `path` dependencies (`PACKAGE_ERR_009`, `DOMAIN_ERR_004`); application-level composition happens in downstream consumers (`arch-trainer`).
-- **Pending decoupling:** [mllayers#10](https://github.com/sweengineeringlabs/mllayers/issues/10) tracks extracting inline `Proj`, `KvState`/`RecurrentState`, and softmax inside `attention` into `spi` composition.
+See [ADR folder](ADR/) for architecture decision records:
+- [ADR-001: Package-per-Transformer-Role Over Enum Multiplexers](ADR/ADR-001-package-per-transformer-role.md)
+- [ADR-002: Svc -> Builder -> DomainTrait Directionality](ADR/ADR-002-svc-builder-trait-directionality.md)
+- [ADR-003: Self-Contained Domain Workspaces Without Cross-Domain Path Dependencies](ADR/ADR-003-self-contained-domain-workspaces.md)
 
 ## Integration Points
 
