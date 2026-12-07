@@ -1,0 +1,15 @@
+[package]
+name = "positional-handler"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "handler"
+domain = "positional"
+
+[lints]
+workspace = true
+
+[dependencies]
+positional-api = { path = "../api" }
+rope-std = { path = "../core/rope-std" }

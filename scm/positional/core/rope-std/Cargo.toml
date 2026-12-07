@@ -1,0 +1,20 @@
+[package]
+name = "rope-std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Standard SiLU PositionalEncoding implementation for positional-api"
+
+[package.metadata.arch]
+package_kind = "std"
+domain = "positional"
+
+[lints]
+workspace = true
+
+[dependencies]
+positional-api = { path = "../../api" }
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }

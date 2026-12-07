@@ -4,6 +4,7 @@ members = [
     "api",
     "core/layer-norm-std",
     "core/batch-norm1d-spi",
+    "core/rms-norm-spi",
     "handler",
     "examples/basic",
 ]

@@ -1,0 +1,18 @@
+[package]
+name = "swarch-ffn-basic-example"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.arch]
+package_kind = "example"
+domain = "ffn"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "swarch-ffn-basic-example"
+path = "bin/main.rs"
+
+[dependencies]
+ffn-handler = { path = "../../handler" }

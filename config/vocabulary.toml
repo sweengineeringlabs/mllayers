@@ -450,3 +450,11 @@ tor = "Embedder"
 [services.memory]
 ion = "Memory"
 tor = "Memorizer"
+
+[services.positional]
+ion = "Positioning"
+tor = "Positioner"
+
+[services.ffn]
+ion = "FeedForward"
+tor = "FeedForwarder"

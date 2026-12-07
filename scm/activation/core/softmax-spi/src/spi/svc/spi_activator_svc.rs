@@ -1,0 +1,33 @@
+use super::super::builder::SpiActivatorBuilder;
+use super::super::spi_activation::SpiActivation;
+use activation_api::{Activation, ActivatorBuilder, ActivatorSvc};
+
+/// GELU activation SPI service entrypoint.
+pub struct SpiActivatorSvc<A = ()> {
+    _activation: A,
+    _default: SpiActivation,
+}
+
+impl<A> From<A> for SpiActivatorSvc<A> {
+    fn from(activation: A) -> Self {
+        Self {
+            _activation: activation,
+            _default: SpiActivation,
+        }
+    }
+}
+
+impl Default for SpiActivatorSvc<()> {
+    fn default() -> Self {
+        Self {
+            _activation: (),
+            _default: SpiActivation,
+        }
+    }
+}
+
+impl<A> ActivatorSvc for SpiActivatorSvc<A> {
+    fn builder<T: Activation>(activation: T) -> impl ActivatorBuilder<Activation = T> {
+        SpiActivatorBuilder::from(activation)
+    }
+}

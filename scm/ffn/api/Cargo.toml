@@ -1,0 +1,20 @@
+[package]
+name = "ffn-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "FfnBlockalization contracts for mllayers (Architecture 4.0)"
+
+[package.metadata.arch]
+package_kind = "api"
+domain = "ffn"
+
+[lints]
+workspace = true
+
+[dependencies]
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+thiserror = "2"
