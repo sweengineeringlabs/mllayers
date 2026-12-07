@@ -1,0 +1,20 @@
+[package]
+name = "mllayers-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Architecture 4.0 contracts (traits, error, builder) for mllayers"
+
+[package.metadata.arch]
+package_kind = "api"
+domain = "layers"
+
+[lints]
+workspace = true
+
+[dependencies]
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+thiserror = "2"

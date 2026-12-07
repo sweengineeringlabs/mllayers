@@ -1,0 +1,21 @@
+[package]
+name = "mllayers-std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Standard pure-Rust neural network and swappable LLM layer implementations"
+
+[package.metadata.arch]
+package_kind = "std"
+domain = "layers"
+
+[lints]
+workspace = true
+
+[dependencies]
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+mllayers-api = { path = "../../api" }
+rand = "0.8"
