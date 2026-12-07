@@ -47,18 +47,69 @@ fn test_build_boundary_edge() {}
 #[test]
 fn test_build_invalid_error() {}
 
+struct MockLayer;
+impl mllayer_api::Layer for MockLayer {
+    fn forward(&mut self, input: &mlautograd::Tensor) -> mlautograd::MlResult<mlautograd::Tensor> {
+        Ok(input.clone())
+    }
+    fn parameters(&self) -> Vec<&mlautograd::Tensor> {
+        Vec::new()
+    }
+    fn parameters_mut(&mut self) -> Vec<&mut mlautograd::Tensor> {
+        Vec::new()
+    }
+}
+
 struct MockB;
 struct MockS;
 impl mllayer_api::LayerSvc for MockS {
-    fn builder<L: mllayer_api::Layer>(_: L) -> impl LayerBuilder {
-        MockB
+    fn builder<L: mllayer_api::Layer>(_: L) -> impl LayerBuilder<Layer = L> {
+        MockB2::<L>(core::marker::PhantomData)
+    }
+}
+struct MockB2<L>(core::marker::PhantomData<L>);
+impl<L: mllayer_api::Layer> LayerBuilder for MockB2<L> {
+    type Layer = L;
+    type WithAttentionBlock<T: mllayer_api::attention::AttentionBlock> = MockB2<L>;
+    type WithEmbedding<T: mllayer_api::embedding::Embedding> = MockB2<L>;
+    type WithKvCacheStrategy<T: mllayer_api::state_cache::KvCacheStrategy> = MockB2<L>;
+    type WithLayer<T: mllayer_api::Layer> = MockB2<T>;
+    type WithMemoryStore<T: mllayer_api::memory::MemoryStore> = MockB2<L>;
+    type WithValidator<T: mllayer_api::validation::Validator> = MockB2<L>;
+    fn with_attention_block<T: mllayer_api::attention::AttentionBlock>(
+        self,
+        _: T,
+    ) -> MockB2<L> {
+        self
+    }
+    fn with_embedding<T: mllayer_api::embedding::Embedding>(self, _: T) -> MockB2<L> {
+        self
+    }
+    fn with_kv_cache_strategy<T: mllayer_api::state_cache::KvCacheStrategy>(
+        self,
+        _: T,
+    ) -> MockB2<L> {
+        self
+    }
+    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> MockB2<T> {
+        MockB2(core::marker::PhantomData)
+    }
+    fn with_memory_store<T: mllayer_api::memory::MemoryStore>(self, _: T) -> MockB2<L> {
+        self
+    }
+    fn with_validator<T: mllayer_api::validation::Validator>(self, _: T) -> MockB2<L> {
+        self
+    }
+    fn build(self) -> Result<impl mllayer_api::LayerSvc, mllayer_api::BuilderError> {
+        Ok(MockS)
     }
 }
 impl LayerBuilder for MockB {
+    type Layer = MockLayer;
     type WithAttentionBlock<T: mllayer_api::attention::AttentionBlock> = Self;
     type WithEmbedding<T: mllayer_api::embedding::Embedding> = Self;
     type WithKvCacheStrategy<T: mllayer_api::state_cache::KvCacheStrategy> = Self;
-    type WithLayer<T: mllayer_api::Layer> = Self;
+    type WithLayer<T: mllayer_api::Layer> = MockB2<T>;
     type WithMemoryStore<T: mllayer_api::memory::MemoryStore> = Self;
     type WithValidator<T: mllayer_api::validation::Validator> = Self;
     fn with_attention_block<T: mllayer_api::attention::AttentionBlock>(self, _: T) -> Self {
@@ -73,8 +124,8 @@ impl LayerBuilder for MockB {
     ) -> Self {
         self
     }
-    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> Self {
-        self
+    fn with_layer<T: mllayer_api::Layer>(self, _: T) -> MockB2<T> {
+        MockB2(core::marker::PhantomData)
     }
     fn with_memory_store<T: mllayer_api::memory::MemoryStore>(self, _: T) -> Self {
         self

@@ -1,7 +1,8 @@
+use mlautograd::MlError;
 use thiserror::Error;
 
-#[derive(Debug, Clone, PartialEq, Eq, Error)]
+#[derive(Debug, Error)]
 pub enum ValidationError {
     #[error("validation failed: {0}")]
-    Failed(String),
+    Ml(#[from] MlError),
 }

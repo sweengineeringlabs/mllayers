@@ -16,9 +16,11 @@ pub struct StdLayerSvc<A, E, K, L, M, V> {
     validator: Option<V>,
 }
 
+use super::relu::Relu;
+
 impl<A, E, K, L, M, V> LayerSvc for StdLayerSvc<A, E, K, L, M, V> {
-    fn builder<T: Layer>(layer: T) -> impl LayerBuilder {
-        StdLayerBuilder::<(), (), (), (), (), ()>::new().with_layer(layer)
+    fn builder<T: Layer>(layer: T) -> impl LayerBuilder<Layer = T> {
+        StdLayerBuilder::<(), (), (), Relu, (), ()>::new().with_layer(layer)
     }
 }
 
@@ -93,7 +95,7 @@ pub struct StdLayerBuilder<A, E, K, L, M, V> {
     validator: Option<V>,
 }
 
-impl StdLayerBuilder<(), (), (), (), (), ()> {
+impl StdLayerBuilder<(), (), (), Relu, (), ()> {
     pub fn new() -> Self {
         Self {
             attention: None,
@@ -104,7 +106,9 @@ impl StdLayerBuilder<(), (), (), (), (), ()> {
             validator: None,
         }
     }
+}
 
+impl StdLayerBuilder<(), (), (), (), (), ()> {
     /// Construct a typed `StdLayerSvc` directly without type erasure.
     pub fn build_typed<A, E, K, L, M, V>(
         builder: StdLayerBuilder<A, E, K, L, M, V>,
@@ -125,13 +129,14 @@ impl StdLayerBuilder<(), (), (), (), (), ()> {
     }
 }
 
-impl Default for StdLayerBuilder<(), (), (), (), (), ()> {
+impl Default for StdLayerBuilder<(), (), (), Relu, (), ()> {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl<A, E, K, L, M, V> LayerBuilder for StdLayerBuilder<A, E, K, L, M, V> {
+impl<A, E, K, L: Layer, M, V> LayerBuilder for StdLayerBuilder<A, E, K, L, M, V> {
+    type Layer = L;
     type WithAttentionBlock<T: AttentionBlock> = StdLayerBuilder<T, E, K, L, M, V>;
     type WithEmbedding<T: Embedding> = StdLayerBuilder<A, T, K, L, M, V>;
     type WithKvCacheStrategy<T: KvCacheStrategy> = StdLayerBuilder<A, E, T, L, M, V>;
