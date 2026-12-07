@@ -16,5 +16,8 @@ domain = "attention"
 workspace = true
 
 [dependencies]
+activation-api = { git = "https://github.com/sweengineeringlabs/mllayers", branch = "main" }
 attention-api = { path = "../../api" }
 mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+projection-api = { git = "https://github.com/sweengineeringlabs/mllayers", branch = "main" }
+state-cache-api = { git = "https://github.com/sweengineeringlabs/mllayers", branch = "main" }
