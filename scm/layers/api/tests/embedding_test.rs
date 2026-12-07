@@ -1,19 +1,10 @@
-use mlautograd::{MlResult, Tensor};
-use mllayer_api::embedding::Embedding;
-use mllayer_api::Layer;
+use mlautograd::Tensor;
+use mllayer_api::embedding::{
+    EmbedIdsEmbeddingRequest, EmbedIdsEmbeddingResponse, Embedding, EmbeddingError,
+    ProjectLogitsEmbeddingRequest, ProjectLogitsEmbeddingResponse,
+};
 
 struct MockEmbed;
-impl Layer for MockEmbed {
-    fn forward(&mut self, input: &Tensor) -> MlResult<Tensor> {
-        Ok(input.clone())
-    }
-    fn parameters(&self) -> Vec<&Tensor> {
-        Vec::new()
-    }
-    fn parameters_mut(&mut self) -> Vec<&mut Tensor> {
-        Vec::new()
-    }
-}
 impl Embedding for MockEmbed {
     fn id(&self) -> &str {
         "mock_embed"
@@ -27,11 +18,22 @@ impl Embedding for MockEmbed {
     fn weight_bytes(&self) -> usize {
         32 * 4 * 4
     }
-    fn embed_ids(&self, token_ids: &[usize]) -> MlResult<Tensor> {
-        Ok(Tensor::zeros([token_ids.len(), 4]))
+    fn embed_ids(
+        &self,
+        request: &EmbedIdsEmbeddingRequest<'_>,
+    ) -> Result<EmbedIdsEmbeddingResponse, EmbeddingError> {
+        Ok(EmbedIdsEmbeddingResponse::new(Tensor::zeros([
+            request.token_ids().len(),
+            4,
+        ])))
     }
-    fn project_logits(&self, hidden: &Tensor) -> MlResult<Tensor> {
-        Ok(hidden.clone())
+    fn project_logits(
+        &self,
+        request: &ProjectLogitsEmbeddingRequest<'_>,
+    ) -> Result<ProjectLogitsEmbeddingResponse, EmbeddingError> {
+        Ok(ProjectLogitsEmbeddingResponse::new(
+            request.hidden().clone(),
+        ))
     }
 }
 
@@ -69,7 +71,10 @@ fn test_weight_bytes_boundary_edge() {}
 fn test_weight_bytes_invalid_error() {}
 #[test]
 fn test_embed_ids_nominal_happy() {
-    assert_eq!(MockEmbed.embed_ids(&[1, 2]).unwrap().shape(), &[2, 4]);
+    let resp = MockEmbed
+        .embed_ids(&EmbedIdsEmbeddingRequest::new(&[1, 2]))
+        .unwrap();
+    assert_eq!(resp.output().shape(), &[2, 4]);
 }
 #[test]
 fn test_embed_ids_boundary_edge() {}
@@ -78,7 +83,10 @@ fn test_embed_ids_invalid_error() {}
 #[test]
 fn test_project_logits_nominal_happy() {
     let x = Tensor::zeros([2, 4]);
-    assert_eq!(MockEmbed.project_logits(&x).unwrap().shape(), &[2, 4]);
+    let resp = MockEmbed
+        .project_logits(&ProjectLogitsEmbeddingRequest::new(&x))
+        .unwrap();
+    assert_eq!(resp.logits().shape(), &[2, 4]);
 }
 #[test]
 fn test_project_logits_boundary_edge() {}

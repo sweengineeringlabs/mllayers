@@ -49,13 +49,13 @@ fn test_build_invalid_error() {}
 
 struct MockLayer;
 impl mllayer_api::Layer for MockLayer {
-    fn forward(&mut self, input: &mlautograd::Tensor) -> mlautograd::MlResult<mlautograd::Tensor> {
-        Ok(input.clone())
+    fn forward(
+        &self,
+        request: &mllayer_api::ForwardLayerRequest<'_>,
+    ) -> Result<mllayer_api::ForwardLayerResponse, mllayer_api::LayerError> {
+        Ok(mllayer_api::ForwardLayerResponse::new(request.input().clone()))
     }
     fn parameters(&self) -> Vec<&mlautograd::Tensor> {
-        Vec::new()
-    }
-    fn parameters_mut(&mut self) -> Vec<&mut mlautograd::Tensor> {
         Vec::new()
     }
 }

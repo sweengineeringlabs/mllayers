@@ -1,11 +1,16 @@
-use mlautograd::{MlResult, Tensor};
+use crate::{ForwardLayerRequest, ForwardLayerResponse, LayerError};
+use mlautograd::Tensor;
 
-/// Core trait every neural-network layer must implement.
+/// Core neural network layer contract.
 pub trait Layer {
-    fn forward(&mut self, input: &Tensor) -> MlResult<Tensor>;
-    fn parameters(&self) -> Vec<&Tensor>;
-    fn parameters_mut(&mut self) -> Vec<&mut Tensor>;
+    /// Runs a forward pass for the given request.
+    fn forward(&self, request: &ForwardLayerRequest<'_>)
+        -> Result<ForwardLayerResponse, LayerError>;
 
+    /// Returns immutable references to all trainable parameter tensors.
+    fn parameters(&self) -> Vec<&Tensor>;
+
+    /// Returns the total number of scalar parameters in this layer.
     fn parameter_count(&self) -> usize {
         self.parameters().iter().map(|p| p.numel()).sum()
     }

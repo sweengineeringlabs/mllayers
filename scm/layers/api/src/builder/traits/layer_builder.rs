@@ -40,12 +40,12 @@ use crate::{Layer, LayerSvc};
 /// ```
 pub trait LayerBuilder: Sized {
     type Layer: Layer;
-    type WithAttentionBlock<T: AttentionBlock>: LayerBuilder;
-    type WithEmbedding<T: Embedding>: LayerBuilder;
-    type WithKvCacheStrategy<T: KvCacheStrategy>: LayerBuilder;
+    type WithAttentionBlock<T: AttentionBlock>: LayerBuilder<Layer = Self::Layer>;
+    type WithEmbedding<T: Embedding>: LayerBuilder<Layer = Self::Layer>;
+    type WithKvCacheStrategy<T: KvCacheStrategy>: LayerBuilder<Layer = Self::Layer>;
     type WithLayer<T: Layer>: LayerBuilder<Layer = T>;
-    type WithMemoryStore<T: MemoryStore>: LayerBuilder;
-    type WithValidator<T: Validator>: LayerBuilder;
+    type WithMemoryStore<T: MemoryStore>: LayerBuilder<Layer = Self::Layer>;
+    type WithValidator<T: Validator>: LayerBuilder<Layer = Self::Layer>;
 
     fn with_attention_block<T: AttentionBlock>(self, attention_block: T) -> Self::WithAttentionBlock<T>;
     fn with_embedding<T: Embedding>(self, embedding: T) -> Self::WithEmbedding<T>;

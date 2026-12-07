@@ -3,12 +3,10 @@
 //! ```compile_fail,E0603
 //! use mllayer_std::std::*;
 //! ```
+//! ```compile_fail,E0603
+//! use mllayer_std::std::svc::*;
+//! ```
 
 mod std;
 
-pub use std::{
-    BatchNorm1d, BatchNorm1dBuilder, Conv1d, Conv1dBuilder, Dropout, FullGqaAttention,
-    GatedDeltaNet, Gelu, HashEngramStore, LayerNorm, Linear, LoraLinear, NoMemoryStore,
-    RecurrentFixedState, Relu, Sequential, Sigmoid, Silu, StandardKvCache, StdLayerBuilder,
-    StdLayerSvc, Tanh, TokenEmbedding,
-};
+pub use std::StdLayerSvc;

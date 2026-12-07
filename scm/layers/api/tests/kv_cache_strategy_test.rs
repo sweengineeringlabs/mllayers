@@ -1,7 +1,11 @@
-use mlautograd::{MlResult, Tensor};
-use mllayer_api::state_cache::KvCacheStrategy;
+use mlautograd::Tensor;
+use mllayer_api::state_cache::{
+    AttendKvCacheStrategyRequest, AttendKvCacheStrategyResponse, KvCacheStrategy,
+    PushKvCacheStrategyRequest, PushKvCacheStrategyResponse, StateCacheError,
+};
+use std::sync::Mutex;
 
-struct MockCache(usize);
+struct MockCache(Mutex<usize>);
 impl KvCacheStrategy for MockCache {
     fn id(&self) -> &str {
         "mock_cache"
@@ -10,23 +14,29 @@ impl KvCacheStrategy for MockCache {
         true
     }
     fn state_bytes(&self) -> usize {
-        self.0
+        *self.0.lock().unwrap_or_else(|e| e.into_inner())
     }
-    fn push(&mut self, _key: &Tensor, _val: &Tensor) -> MlResult<()> {
-        self.0 = 64;
-        Ok(())
+    fn push(
+        &self,
+        _request: &PushKvCacheStrategyRequest<'_>,
+    ) -> Result<PushKvCacheStrategyResponse, StateCacheError> {
+        *self.0.lock().unwrap_or_else(|e| e.into_inner()) = 64;
+        Ok(PushKvCacheStrategyResponse::new(true))
     }
-    fn attend(&self, query: &Tensor) -> MlResult<Tensor> {
-        Ok(query.clone())
+    fn attend(
+        &self,
+        request: &AttendKvCacheStrategyRequest<'_>,
+    ) -> Result<AttendKvCacheStrategyResponse, StateCacheError> {
+        Ok(AttendKvCacheStrategyResponse::new(request.query().clone()))
     }
-    fn clear(&mut self) {
-        self.0 = 0;
+    fn clear(&self) {
+        *self.0.lock().unwrap_or_else(|e| e.into_inner()) = 0;
     }
 }
 
 #[test]
 fn test_id_nominal_happy() {
-    assert_eq!(MockCache(0).id(), "mock_cache");
+    assert_eq!(MockCache(Mutex::new(0)).id(), "mock_cache");
 }
 #[test]
 fn test_id_boundary_edge() {}
@@ -34,7 +44,7 @@ fn test_id_boundary_edge() {}
 fn test_id_invalid_error() {}
 #[test]
 fn test_is_constant_memory_nominal_happy() {
-    assert!(MockCache(0).is_constant_memory());
+    assert!(MockCache(Mutex::new(0)).is_constant_memory());
 }
 #[test]
 fn test_is_constant_memory_boundary_edge() {}
@@ -42,7 +52,7 @@ fn test_is_constant_memory_boundary_edge() {}
 fn test_is_constant_memory_invalid_error() {}
 #[test]
 fn test_state_bytes_nominal_happy() {
-    assert_eq!(MockCache(64).state_bytes(), 64);
+    assert_eq!(MockCache(Mutex::new(64)).state_bytes(), 64);
 }
 #[test]
 fn test_state_bytes_boundary_edge() {}
@@ -50,9 +60,10 @@ fn test_state_bytes_boundary_edge() {}
 fn test_state_bytes_invalid_error() {}
 #[test]
 fn test_push_nominal_happy() {
-    let mut c = MockCache(0);
+    let c = MockCache(Mutex::new(0));
     let t = Tensor::zeros([1, 4]);
-    c.push(&t, &t).unwrap();
+    let resp = c.push(&PushKvCacheStrategyRequest::new(&t, &t)).unwrap();
+    assert!(resp.pushed());
     assert_eq!(c.state_bytes(), 64);
 }
 #[test]
@@ -62,7 +73,10 @@ fn test_push_invalid_error() {}
 #[test]
 fn test_attend_nominal_happy() {
     let t = Tensor::zeros([1, 4]);
-    assert_eq!(MockCache(0).attend(&t).unwrap().shape(), &[1, 4]);
+    let resp = MockCache(Mutex::new(0))
+        .attend(&AttendKvCacheStrategyRequest::new(&t))
+        .unwrap();
+    assert_eq!(resp.output().shape(), &[1, 4]);
 }
 #[test]
 fn test_attend_boundary_edge() {}
@@ -70,7 +84,7 @@ fn test_attend_boundary_edge() {}
 fn test_attend_invalid_error() {}
 #[test]
 fn test_clear_nominal_happy() {
-    let mut c = MockCache(64);
+    let c = MockCache(Mutex::new(64));
     c.clear();
     assert_eq!(c.state_bytes(), 0);
 }
