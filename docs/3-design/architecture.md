@@ -139,6 +139,7 @@ See [ADR folder](ADR/) for architecture decision records:
 - [ADR-001: Package-per-Transformer-Role Over Enum Multiplexers](ADR/ADR-001-package-per-transformer-role.md)
 - [ADR-002: Svc -> Builder -> DomainTrait Directionality](ADR/ADR-002-svc-builder-trait-directionality.md)
 - [ADR-003: Self-Contained Domain Workspaces Without Cross-Domain Path Dependencies](ADR/ADR-003-self-contained-domain-workspaces.md)
+- [ADR-004: Lean Base English Model Architecture and Pretraining Dataset](ADR/ADR-004-lean-english-base-model-and-dataset.md)
 
 ## Integration Points
 
