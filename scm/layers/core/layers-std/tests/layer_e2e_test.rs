@@ -17,7 +17,7 @@ impl Layer for E2eLayer {
 
 #[test]
 fn test_forward_nominal_happy() {
-    let _svc = <StdLayerSvc<(), (), (), E2eLayer, (), ()> as LayerSvc>::builder(E2eLayer)
+    let _svc = <StdLayerSvc as LayerSvc>::builder(E2eLayer)
         .build()
         .expect("build");
     let x = Tensor::zeros([2, 4]);

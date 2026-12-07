@@ -1,0 +1,21 @@
+[package]
+name = "dropout-std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Standard Dropout regularization implementation for regularization-api"
+
+[package.metadata.arch]
+package_kind = "std"
+domain = "regularization"
+
+[lints]
+workspace = true
+
+[dependencies]
+regularization-api = { path = "../../api" }
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+rand = "0.8"

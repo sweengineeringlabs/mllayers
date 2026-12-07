@@ -1,0 +1,20 @@
+[package]
+name = "silu-std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Standard SiLU activation implementation for activation-api"
+
+[package.metadata.arch]
+package_kind = "std"
+domain = "activation"
+
+[lints]
+workspace = true
+
+[dependencies]
+activation-api = { path = "../../api" }
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }

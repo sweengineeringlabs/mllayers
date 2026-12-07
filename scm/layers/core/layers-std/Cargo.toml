@@ -18,4 +18,3 @@ workspace = true
 [dependencies]
 mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
 mllayer-api = { path = "../../api" }
-rand = "0.8"

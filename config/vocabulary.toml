@@ -418,3 +418,35 @@ sentence  = "An atomic executable statement: a read accessor or a domain operati
 [services.layer]
 ion = "Layering"
 tor = "Layer"
+
+[services.projection]
+ion = "Projection"
+tor = "Projector"
+
+[services.normalization]
+ion = "Normalization"
+tor = "Normalizer"
+
+[services.activation]
+ion = "Activation"
+tor = "Activator"
+
+[services.regularization]
+ion = "Regularization"
+tor = "Regularizer"
+
+[services.attention]
+ion = "Attention"
+tor = "Attender"
+
+[services.state_cache]
+ion = "StateCache"
+tor = "StateCacher"
+
+[services.embedding]
+ion = "Embedding"
+tor = "Embedder"
+
+[services.memory]
+ion = "Memory"
+tor = "Memorizer"

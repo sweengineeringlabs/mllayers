@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "api",
+    "core/standard-kv-std",
+    "core/recurrent-state-spi",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+license = "MIT OR Apache-2.0"
+authors = ["sweengineeringlabs <engineers@swelabs.io>"]
+repository = "https://github.com/sweengineeringlabs/mllayers"
+
+[workspace.lints.rust]
+warnings = "deny"
+dead_code = "deny"
+
+[workspace.lints.rustdoc]
+broken_intra_doc_links = "deny"
+bare_urls = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"

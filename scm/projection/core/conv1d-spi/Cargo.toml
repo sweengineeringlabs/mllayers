@@ -1,0 +1,20 @@
+[package]
+name = "conv1d-spi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Conv1d SPI implementation for projection-api"
+
+[package.metadata.arch]
+package_kind = "spi"
+domain = "projection"
+
+[lints]
+workspace = true
+
+[dependencies]
+projection-api = { path = "../../api" }
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }

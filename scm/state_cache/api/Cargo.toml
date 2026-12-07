@@ -1,0 +1,20 @@
+[package]
+name = "state-cache-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "KV cache and recurrent state retention contracts for mllayers (Architecture 4.0)"
+
+[package.metadata.arch]
+package_kind = "api"
+domain = "state_cache"
+
+[lints]
+workspace = true
+
+[dependencies]
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
+thiserror = "2"

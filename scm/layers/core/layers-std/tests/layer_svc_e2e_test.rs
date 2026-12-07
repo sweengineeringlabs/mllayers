@@ -14,7 +14,7 @@ impl Layer for E2eLayer {
 
 #[test]
 fn test_builder_nominal_happy() {
-    let svc = <StdLayerSvc<(), (), (), E2eLayer, (), ()> as LayerSvc>::builder(E2eLayer)
+    let svc = <StdLayerSvc as LayerSvc>::builder(E2eLayer)
         .build()
         .expect("build");
     let _ = core::mem::size_of_val(&svc);
@@ -22,11 +22,11 @@ fn test_builder_nominal_happy() {
 
 #[test]
 fn test_builder_boundary_edge() {
-    let builder = <StdLayerSvc<(), (), (), E2eLayer, (), ()> as LayerSvc>::builder(E2eLayer);
+    let builder = <StdLayerSvc as LayerSvc>::builder(E2eLayer);
     assert!(builder.build().is_ok());
 }
 
 #[test]
 fn test_builder_invalid_error() {
-    let _ = <StdLayerSvc<(), (), (), E2eLayer, (), ()> as LayerSvc>::builder::<E2eLayer>;
+    let _ = <StdLayerSvc as LayerSvc>::builder::<E2eLayer>;
 }

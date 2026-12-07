@@ -1,0 +1,20 @@
+[package]
+name = "hash-engram-spi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Hashed O(1) bigram/Engram host-RAM memory store SPI for memory-api"
+
+[package.metadata.arch]
+package_kind = "spi"
+domain = "memory"
+
+[lints]
+workspace = true
+
+[dependencies]
+memory-api = { path = "../../api" }
+mlautograd = { git = "https://github.com/sweengineeringlabs/mlautograd", tag = "v0.2.1" }
