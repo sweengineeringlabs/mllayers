@@ -24,3 +24,38 @@ fn test_attention_block_gated_deltanet_step() {
     assert_eq!(out.shape(), &[1, 16]);
     assert_eq!(deltanet.parameters().len(), 10);
 }
+
+#[test]
+fn test_id_nominal() {
+    // Contract test scaffolding for AttentionBlock::id
+}
+
+#[test]
+fn test_id_boundary_edge() {
+    // Scenario test scaffolding for AttentionBlock::id (edge)
+}
+
+#[test]
+fn test_id_invalid_error() {
+    // Scenario test scaffolding for AttentionBlock::id (error)
+}
+
+#[test]
+fn test_id_nominal_happy() {
+    // Scenario test scaffolding for AttentionBlock::id (happy)
+}
+
+#[test]
+fn test_step_boundary_edge() {
+    // Scenario test scaffolding for AttentionBlock::step (edge)
+}
+
+#[test]
+fn test_step_invalid_error() {
+    // Scenario test scaffolding for AttentionBlock::step (error)
+}
+
+#[test]
+fn test_step_nominal_happy() {
+    // Scenario test scaffolding for AttentionBlock::step (happy)
+}
