@@ -1,5 +1,5 @@
+use crate::Layer;
 use mlautograd::{MlResult, Tensor};
-use super::layer::Layer;
 
 /// Swappable token embedding & LM-head projection layer.
 pub trait Embedding: Layer + Send + Sync {

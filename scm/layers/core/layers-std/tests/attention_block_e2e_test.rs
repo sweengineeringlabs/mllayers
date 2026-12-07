@@ -1,5 +1,6 @@
 use mlautograd::Tensor;
-use mllayers_api::{AttentionBlock, Layer};
+use mllayers_api::attention::AttentionBlock;
+use mllayers_api::Layer;
 use mllayers_std::{FullGqaAttention, GatedDeltaNet, RecurrentFixedState, StandardKvCache};
 
 #[test]

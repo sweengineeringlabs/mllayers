@@ -30,7 +30,7 @@ impl TokenEmbedding {
 }
 
 use mlautograd::{MlError, MlResult, Tensor};
-use mllayers_api::Embedding;
+use mllayers_api::embedding::Embedding;
 use mllayers_api::Layer;
 
 impl Layer for TokenEmbedding {

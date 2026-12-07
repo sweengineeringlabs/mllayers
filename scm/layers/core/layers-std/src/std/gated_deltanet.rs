@@ -35,8 +35,8 @@ impl GatedDeltaNet {
 }
 
 use mlautograd::{MlResult, Tensor};
-use mllayers_api::AttentionBlock;
-use mllayers_api::KvCacheStrategy;
+use mllayers_api::attention::AttentionBlock;
+use mllayers_api::state_cache::KvCacheStrategy;
 use mllayers_api::Layer;
 use super::sigmoid::Sigmoid;
 use super::recurrent_fixed_state::RecurrentFixedState;

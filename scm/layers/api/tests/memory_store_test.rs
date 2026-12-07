@@ -1,5 +1,5 @@
 use mlautograd::{MlResult, Tensor};
-use mllayers_api::MemoryStore;
+use mllayers_api::memory::MemoryStore;
 
 struct MockMemory(Option<Tensor>);
 impl MemoryStore for MockMemory {

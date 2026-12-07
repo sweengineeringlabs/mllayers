@@ -1,5 +1,7 @@
 use mlautograd::{MlResult, Tensor};
-use mllayers_api::{AttentionBlock, KvCacheStrategy, Layer};
+use mllayers_api::attention::AttentionBlock;
+use mllayers_api::state_cache::KvCacheStrategy;
+use mllayers_api::Layer;
 
 struct MockCache;
 impl KvCacheStrategy for MockCache {

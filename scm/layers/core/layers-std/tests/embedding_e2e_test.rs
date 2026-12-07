@@ -1,4 +1,5 @@
-use mllayers_api::{Embedding, Layer};
+use mllayers_api::embedding::Embedding;
+use mllayers_api::Layer;
 use mllayers_std::TokenEmbedding;
 
 #[test]

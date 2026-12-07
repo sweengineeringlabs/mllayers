@@ -1,5 +1,5 @@
 use mlautograd::Tensor;
-use mllayers_api::KvCacheStrategy;
+use mllayers_api::state_cache::KvCacheStrategy;
 use mllayers_std::{RecurrentFixedState, StandardKvCache};
 
 #[test]

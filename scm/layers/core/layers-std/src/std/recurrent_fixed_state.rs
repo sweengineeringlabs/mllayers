@@ -24,7 +24,7 @@ impl RecurrentFixedState {
 }
 
 use mlautograd::{MlError, MlResult, Tensor};
-use mllayers_api::KvCacheStrategy;
+use mllayers_api::state_cache::KvCacheStrategy;
 
 impl KvCacheStrategy for RecurrentFixedState {
     fn id(&self) -> &str {

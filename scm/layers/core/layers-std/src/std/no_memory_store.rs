@@ -9,7 +9,7 @@ impl NoMemoryStore {
 }
 
 use mlautograd::{MlResult, Tensor};
-use mllayers_api::MemoryStore;
+use mllayers_api::memory::MemoryStore;
 
 impl MemoryStore for NoMemoryStore {
     fn id(&self) -> &str {

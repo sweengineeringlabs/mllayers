@@ -1,5 +1,5 @@
 use mlautograd::Tensor;
-use mllayers_api::MemoryStore;
+use mllayers_api::memory::MemoryStore;
 use mllayers_std::{HashEngramStore, NoMemoryStore};
 
 #[test]
