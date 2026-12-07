@@ -1,3 +1,3 @@
 //! Builder traits.
-mod layers_builder;
-pub use layers_builder::LayersBuilder;
+mod layer_builder;
+pub use layer_builder::LayerBuilder;

@@ -1,6 +1,6 @@
-use mllayers_api::LayersBuilder;
+use mllayers_api::LayerBuilder;
 
-fn _assert_builder<B: LayersBuilder>() {}
+fn _assert_builder<B: LayerBuilder>() {}
 
 #[test]
 fn test_with_attention_block_nominal_happy() {
@@ -49,12 +49,12 @@ fn test_build_invalid_error() {}
 
 struct MockB;
 struct MockS;
-impl mllayers_api::LayersSvc for MockS {
-    fn builder() -> impl LayersBuilder {
+impl mllayers_api::LayerSvc for MockS {
+    fn builder() -> impl LayerBuilder {
         MockB
     }
 }
-impl LayersBuilder for MockB {
+impl LayerBuilder for MockB {
     type WithAttentionBlock<T: mllayers_api::attention::AttentionBlock> = Self;
     type WithEmbedding<T: mllayers_api::embedding::Embedding> = Self;
     type WithKvCacheStrategy<T: mllayers_api::state_cache::KvCacheStrategy> = Self;
@@ -82,7 +82,7 @@ impl LayersBuilder for MockB {
     fn with_validator<T: mllayers_api::Validator>(self, _: T) -> Self {
         self
     }
-    fn build(self) -> Result<impl mllayers_api::LayersSvc, mllayers_api::BuilderError> {
+    fn build(self) -> Result<impl mllayers_api::LayerSvc, mllayers_api::BuilderError> {
         Ok(MockS)
     }
 }

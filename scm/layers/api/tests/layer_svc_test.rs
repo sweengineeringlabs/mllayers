@@ -1,4 +1,4 @@
-use mllayers_api::{LayersBuilder, LayersSvc};
+use mllayers_api::{LayerBuilder, LayerSvc};
 
 #[test]
 fn test_builder_nominal_happy() {
@@ -11,8 +11,8 @@ fn test_builder_boundary_edge() {
 }
 #[test]
 fn test_builder_invalid_error() {
-    fn _check<S: LayersSvc>() {
+    fn _check<S: LayerSvc>() {
         let _ = S::builder;
     }
-    fn _check_b<B: LayersBuilder>() {}
+    fn _check_b<B: LayerBuilder>() {}
 }

@@ -19,8 +19,8 @@ mod builder;
 mod error;
 mod traits;
 
-pub use builder::{BuilderError, LayersBuilder};
+pub use builder::{BuilderError, LayerBuilder};
 pub use error::layer_error::LayerError;
 pub use traits::layer::Layer;
-pub use traits::layers_svc::LayersSvc;
+pub use traits::layer_svc::LayerSvc;
 pub use traits::validator::Validator;
